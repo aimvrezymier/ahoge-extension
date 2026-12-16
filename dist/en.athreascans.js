@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.athreascans","name":"Athrea Scans","lang":"en","version":"1.0.0","nsfw":true,"baseUrl":"https://athreascans.com","template":"mangathemesia","upstream":"src/en/athreascans"};
+const META = {"id":"en.athreascans","name":"Athrea Scans","lang":"en","version":"1.0.1","nsfw":true,"baseUrl":"https://athreascans.com","template":"mangathemesia","upstream":"src/en/athreascans"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -295,4 +295,6 @@ function MangaThemesia(config) {
 
 source = MangaThemesia({
   baseUrl: META.baseUrl,
+  // Chapters still behind coins have no link to read; hide them like keiyoushi does.
+  chapterSelector: "#chapterlist li:has(.eph-num a[href]):not(:has([data-athlc-amount]))",
 });

@@ -22,61 +22,61 @@
       "id": "en.allporncomic",
       "name": "AllPornComic",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://allporncomic.com",
       "icon": "icons/en.allporncomic.png",
       "script": "dist/en.allporncomic.js",
-      "sha256": "8a06b318172fe4d58f3b96abccb1426fd165db48489174f644d7839dc470a832",
+      "sha256": "b2847720018ea69bd0badf53b1880c467127aa9f6a01f8e4ebe9a891c24dee2e",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:08:14.498Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.allporncomicio",
       "name": "AllPornComic.io",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://allporncomic.io",
       "icon": "icons/en.allporncomicio.png",
       "script": "dist/en.allporncomicio.js",
-      "sha256": "ed2adabf1f8e92e79080b098806b85cdcd4154cb29d30360aee1da1c27360b2b",
+      "sha256": "7ba1f71da68abe9121e0ad9b65f618bce5382b217d67d12f677d0d9fee27a7cc",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:08:14.603Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.apcomics",
       "name": "AP Comics",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://apcomics.org",
       "icon": "icons/en.apcomics.png",
       "script": "dist/en.apcomics.js",
-      "sha256": "c19cf9852347ec3bb9910102eed67dc33529fbd4621a71ec3e6dad81d5c4a2c1",
+      "sha256": "79f014ddd92bbf1b73cbfe3b69227be5bb89951a63cc9245d1e82284df44d47f",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:08:17.182Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.aquamanga",
       "name": "Aqua Manga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://aquamanga.io",
       "icon": "icons/en.aquamanga.png",
       "script": "dist/en.aquamanga.js",
-      "sha256": "2c52b3228bd6d17eb98c88ed7224aed7791b61e47a1a6024436e4aa153382e71",
+      "sha256": "55b0702479aa9c1fe08f2f70ccf979ef35984863640c1b467367501b75a5b1d2",
       "health": {
         "status": "unknown",
         "checkedAt": null
@@ -102,32 +102,32 @@
       "id": "en.artlapsa",
       "name": "Art Lapsa",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://artlapsa.com",
       "icon": "icons/en.artlapsa.png",
       "script": "dist/en.artlapsa.js",
-      "sha256": "de0cbad796bb8a4f1609dd8da852f4ddabc71d55a20e4d09c931a5c12a6f7340",
+      "sha256": "7dcbc22a6a4857df7899c17feceee68a9b5a6dbb1bee77772138f792371d57d8",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:08:22.175Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.asmotoon",
       "name": "Asmodeus Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://asmotoon.com",
       "icon": "icons/en.asmotoon.png",
       "script": "dist/en.asmotoon.js",
-      "sha256": "2928e8ad909d5d49b80b261e1c6418d4cc969f4d78276566dc0f529c61c0f060",
+      "sha256": "c3904a132e37c51b51fc9e7095080153e1bab847bfc86f049e1a655b87154a55",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:08:23.959Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -166,16 +166,16 @@
       "id": "en.athreascans",
       "name": "Athrea Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://athreascans.com",
       "icon": "icons/en.athreascans.png",
       "script": "dist/en.athreascans.js",
-      "sha256": "f9f0d06dc99af8cc31d054b120a56e9d9145045fffcc999e6d183442d74653d4",
+      "sha256": "e234885f67392b10b6120f7a3bf790b6654953d12b9af90a9b358ebf00dd284d",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:08:30.531Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -198,80 +198,80 @@
       "id": "en.battleinfivesecondsaftermeeting",
       "name": "Battle In 5 Seconds After Meeting",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://www.deatte5.com",
       "icon": "icons/en.battleinfivesecondsaftermeeting.png",
       "script": "dist/en.battleinfivesecondsaftermeeting.js",
-      "sha256": "a231c4dadfb2a880f2e24202596a85741141192fc7ead1624d7347663fb06900",
+      "sha256": "ea38543535785e1ec332c0723bdb1866951fa2d23dcc8067b1681d78b0790711",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:08:30.845Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.cocomic",
       "name": "Cocomic",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://cocomic.co",
       "icon": "icons/en.cocomic.png",
       "script": "dist/en.cocomic.js",
-      "sha256": "189de56d39474cebe8c9b200ebe54aaf8bafeba8c9a9b60e331bf05e0bd80244",
+      "sha256": "b0d15dec3f86a9b9f27290a7a4b0311d753af83c483662509bb8fc3b5e3295a9",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:08:30.957Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.cucumbermanga",
       "name": "Cucumber Manga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://cucumbermanga.com",
       "icon": "icons/en.cucumbermanga.png",
       "script": "dist/en.cucumbermanga.js",
-      "sha256": "c926cc441e5af6ec372587e8645486b1ab87a8817a0ed52933cbe9c02e5867d1",
+      "sha256": "5c29470d52f5d0680be74ea51eb8817d6bb0960d3ac44878a67181a99cc72b6c",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:08:31.046Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.decadencescans",
       "name": "Decadence Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://reader.decadencescans.com",
       "icon": "icons/en.decadencescans.png",
       "script": "dist/en.decadencescans.js",
-      "sha256": "29317e42bd5459425389c6549e4fde4c744c30cc9d00f798231bb99a0487ad65",
+      "sha256": "a7f794700b396f1e2f0c4b6bdca47276d7bf09f296e36ebeaa610115a5dfea60",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:08:34.271Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.erisscans",
       "name": "Eris Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://erisscans.com",
       "icon": "icons/en.erisscans.png",
       "script": "dist/en.erisscans.js",
-      "sha256": "4b6100f16ea5c4f8e7a874f804fd4e91b95b291f393ff63140d3da1f3d5fe2db",
+      "sha256": "0541037d85247b24083c0538a778b8f45278dda73ed1516047f10cb4f0f8fe81",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:08:58.692Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -342,80 +342,80 @@
       "id": "en.frierenonline",
       "name": "Frieren Online",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://www.frieren.online",
       "icon": "icons/en.frierenonline.png",
       "script": "dist/en.frierenonline.js",
-      "sha256": "e6115b9643dbfe9699f28150f449743e5da730cd6100e2c9bba08b0bc2f64bb7",
+      "sha256": "50da0553edaf3327f84dacc0a08b97bbd93ac3b5ebe4e6278882febd9694d433",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:05.092Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.gakamangas",
       "name": "GakaMangas",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://gakamangas.com",
       "icon": "icons/en.gakamangas.png",
       "script": "dist/en.gakamangas.js",
-      "sha256": "5bacd530fb66c2095a558f25e6ea32179843a3eea4b428b7529c0a6367dba16b",
+      "sha256": "4a2ce5c33af8483ebe348804262718fc58384548dc73bbaefe837030ceeebf6b",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:05.161Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.galaxydegenscans",
       "name": "GalaxyDegenScans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://gdscans.com",
       "icon": "icons/en.galaxydegenscans.png",
       "script": "dist/en.galaxydegenscans.js",
-      "sha256": "1b1879fb3260d07ffcf8167a2bde84514efe260ecdd8467fd9508443381c0ffb",
+      "sha256": "bece3c0a5d47361f9e4f4d9fb641c10cd65f65ea8ae01b3d43a9284622b22f81",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:08.940Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.gedecomix",
       "name": "GEDE Comix",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://gedecomix.com",
       "icon": "icons/en.gedecomix.png",
       "script": "dist/en.gedecomix.js",
-      "sha256": "c930296caf68e455e835c8d9d4b569fe77e916d865720139baa2f840385187e8",
+      "sha256": "b05cc298724d67cf514b9e957f4eb4c09beadefb440bb21d38a45fa294a73e3c",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:09:12.052Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.hentai1io",
       "name": "Hentai1.io",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://hentai1.io",
       "icon": "icons/en.hentai1io.png",
       "script": "dist/en.hentai1io.js",
-      "sha256": "933ba918d2c532a174faea32c3c9d1dc3bd44612e7c573b549251ba651b2a7a5",
+      "sha256": "cee5da500fdc5785a4a655568badf0a21bfe419a52509c0222d9d23bd50bf119",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:12.147Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -470,48 +470,48 @@
       "id": "en.hentaixcomic",
       "name": "HentaiXComic",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://hentaixcomic.com",
       "icon": "icons/en.hentaixcomic.png",
       "script": "dist/en.hentaixcomic.js",
-      "sha256": "a49c16bef0f5bb157b1e9928b0d4fb4623b39c4975c88f3829489a2f8c8ee9b8",
+      "sha256": "a985cb0f3c9be9474f50b3bc3d27cf5e96a5677a3cf0d6a8512693ba8ee2b395",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:23.818Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.hentaixdickgirl",
       "name": "HentaiXDickgirl",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://hentaixdickgirl.com",
       "icon": "icons/en.hentaixdickgirl.png",
       "script": "dist/en.hentaixdickgirl.js",
-      "sha256": "08cfac906cdc60bdce71d436e4512f44b29bc62c2cb6f8e4f8a8957dad6b4165",
+      "sha256": "ab9f1a4515b06dcadf1274190b02fb1b5fe32fbf4ce365a1469a59d610158183",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:24.106Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.hentaixyuri",
       "name": "HentaiXYuri",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://hentaixyuri.com",
       "icon": "icons/en.hentaixyuri.png",
       "script": "dist/en.hentaixyuri.js",
-      "sha256": "02a7b46979a4c97f3091d5481221151fc892e693286eb630c17087c0df9a523a",
+      "sha256": "323629f2b13d6d06fb0f9e126ea0f1318a4cb1016a1c0a5af80a8c20310a917e",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:24.528Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -550,64 +550,64 @@
       "id": "en.hm2d",
       "name": "HM2D",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://doujindistrict.com",
       "icon": "icons/en.hm2d.png",
       "script": "dist/en.hm2d.js",
-      "sha256": "8b160367ff8afbe296380143c95673f7bbc6516ae61917d78f9772082d5c1ff6",
+      "sha256": "2540df2607f77be29522878beeb0fb76f17de9c6ff592da386df7d22e7bc0930",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:28.733Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.hunlightcomics",
       "name": "Hunlight Comics",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://hunlightcomics.com",
       "icon": "icons/en.hunlightcomics.png",
       "script": "dist/en.hunlightcomics.js",
-      "sha256": "873d7e8f58ad7021f12077d4e1f98833981855f92b6285b15a8770c8674ae159",
+      "sha256": "7eece1891a5b7d8ecde1fd19d15370fa30820832d73fc6442a1e42b078891c54",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:33.892Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.kenscans",
       "name": "Ken Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://kencomics.com",
       "icon": "icons/en.kenscans.png",
       "script": "dist/en.kenscans.js",
-      "sha256": "346171469e59b8f5a72c139d07156c71b76a87eaca0c70246eb6ebbfcd472e0d",
+      "sha256": "2a7104efac19cefcae8fcb6d543439df9da2da6f85197bed4c5cda317adbab61",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:38.560Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.kewnscans",
       "name": "Kewn Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://kewnscans.org",
       "icon": "icons/en.kewnscans.png",
       "script": "dist/en.kewnscans.js",
-      "sha256": "2383a51d7fc33c4a38e033cc985ef6112e48608ae1326dc2e4ab0aadea078c53",
+      "sha256": "227bda25e9d4700741324cd0d5272221b30cb7cf6e8de13b3f5728a504984cab",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:38.623Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -630,32 +630,32 @@
       "id": "en.kitsunedawn",
       "name": "Kitsune Dawn",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://kitsunedawn.com",
       "icon": "icons/en.kitsunedawn.png",
       "script": "dist/en.kitsunedawn.js",
-      "sha256": "8b110f22b5d7252522be406e16777ee0163441ea782ac4a3077699081eb292aa",
+      "sha256": "008fbee8ab879cb32c1155ee8de410cba834590ac77c8cdf467fa8cc30e9af5f",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:42.224Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.ksgroupscans",
       "name": "KSGroupScans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://ksgroupscans.com",
       "icon": "icons/en.ksgroupscans.png",
       "script": "dist/en.ksgroupscans.js",
-      "sha256": "cb8f05fe8262e850ef07dd9d6660f22958b1c4da9432506263c56aa58d1e0b0d",
+      "sha256": "fd0d07ffaeacfdd8cd5a6efe2bcc57a33179dee89acce25cb73bb0efc1c1aadd",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:44.105Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -678,96 +678,96 @@
       "id": "en.lgbtics",
       "name": "Lgbtics",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://lgbtics.com",
       "icon": "icons/en.lgbtics.png",
       "script": "dist/en.lgbtics.js",
-      "sha256": "958f5f446569ac564ee4bf1d00eb3de87e1ba8f6b8a2856145ccc6201fbc3aee",
+      "sha256": "23de784101fbc761a48414520cff7e2d63a07f9fb3d10ba3101d2cede023cf33",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:09:51.318Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.lhtranslation",
       "name": "LHTranslation",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://lhtranslation.net",
       "icon": "icons/en.lhtranslation.png",
       "script": "dist/en.lhtranslation.js",
-      "sha256": "5b55253be93f865c82bb00901fc8a65aab1c2720f1d93b43f8e17d25b64dffca",
+      "sha256": "a3047dcf493e0a067e0d25e227bdbdf9cbd207de9d15bbba095e81f8888fa9d1",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:09:51.461Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.lilymanga",
       "name": "Lily Manga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://lilymanga.net",
       "icon": "icons/en.lilymanga.png",
       "script": "dist/en.lilymanga.js",
-      "sha256": "69562fbbbb8c9544d11145dffb0543c1297f28464a173cd72ea4bab5d4fcd90c",
+      "sha256": "60c4cb49089d31cd1f5fe5f21bd508f3142022439303233b860c42210608b07b",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:51.631Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.linkmanga",
       "name": "LinkManga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://linkmanga.com",
       "icon": "icons/en.linkmanga.png",
       "script": "dist/en.linkmanga.js",
-      "sha256": "063b74e656f5ad055375874e3b64cea9df53f099079f7b5dad8072a73e1c2ea9",
+      "sha256": "2e8964bb84c5e94b7342248236bb881b34029d60183d8120a1eddb70f3b9b79f",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:09:56.073Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.lovesjanescans",
       "name": "Lovesjane Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://lovesjane.site",
       "icon": "icons/en.lovesjanescans.png",
       "script": "dist/en.lovesjanescans.js",
-      "sha256": "238c899eb3f07330b62470f4abf8f0d495a7258294e100264c17475f18e3e8ab",
+      "sha256": "5be810319885b131a2357762c01063ad9c55a3fe232339ad2797cf84a27b52d4",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:09:56.214Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.lunatoons",
       "name": "Luna Toons",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://lunatoons.net",
       "icon": "icons/en.lunatoons.png",
       "script": "dist/en.lunatoons.js",
-      "sha256": "76c8f12a54114edee640e173438202c571fad97daabf89b1b6123b8b3c6814b2",
+      "sha256": "ed71347bec8530d745d470fa50c504cb776261ad1cb93ae7c3097fb7f908b3ca",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:00.170Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -790,48 +790,48 @@
       "id": "en.magusmanga",
       "name": "Magus Manga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://magustoon.org",
       "icon": "icons/en.magusmanga.png",
       "script": "dist/en.magusmanga.js",
-      "sha256": "fe9074f4cb8038bc569c70df987df9d927b50e50a3994340a69d0bc995130ae8",
+      "sha256": "9144706f542573a37773995b3c2857c5656575192de42d91f7c4c98e719b3561",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:03.182Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.manga18free",
       "name": "Manga18Free",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://manga18free.com",
       "icon": "icons/en.manga18free.png",
       "script": "dist/en.manga18free.js",
-      "sha256": "0518e20774ff1676622c374a9b8e5132d8c4e7982c7777befff449f6ae6e99a1",
+      "sha256": "47b33e05ed21f28f3448d8e6c0cf04884f771b0329666e083587ecf5caf993ce",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:03.892Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.mangaball",
       "name": "MangaBall",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://mangaball.com",
       "icon": "icons/en.mangaball.png",
       "script": "dist/en.mangaball.js",
-      "sha256": "b0f53a2679629534eb290ff2577c2137d71ce3503f3dc827c0155bc6ce737085",
+      "sha256": "7b72de9ee47355977a99f0e40e62cd73eff6949162e858b79dbb65b84667608f",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:14.382Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -854,48 +854,48 @@
       "id": "en.mangadistrict",
       "name": "Manga District",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangadistrict.com",
       "icon": "icons/en.mangadistrict.png",
       "script": "dist/en.mangadistrict.js",
-      "sha256": "26260760dc3ce4e43477ddba05f5fd710e42e5d2b30f9bfad69d40cd87dab8b0",
+      "sha256": "5bb099bd3e40ebc2b743490715e25cf8ef6cbb81e932ad656301837ce7862d85",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:17.554Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.mangaeclipse",
       "name": "Manga Eclipse",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://mangaeclipse.com",
       "icon": "icons/en.mangaeclipse.png",
       "script": "dist/en.mangaeclipse.js",
-      "sha256": "e02e354d1e684733cfc7de74ee8b7dc02b86c33255e12bfa1f951b1367bfeb49",
+      "sha256": "f99bf6086877b989616f54b19f1c3e7066fd6e8474c440eb1f92f37e8e27aef5",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:21.027Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.mangaforfreecom",
       "name": "Mangaforfree.com",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangaforfree.com",
       "icon": "icons/en.mangaforfreecom.png",
       "script": "dist/en.mangaforfreecom.js",
-      "sha256": "86f06712bf39724a0928ea2fbdde3b1cb34b7b689da89ba2ea83951c41d50878",
+      "sha256": "e5ee88338ca3f726fc6cb42ee628a825583b7118c4f4986d6a70070875dc7d4d",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:26.368Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -918,32 +918,32 @@
       "id": "en.mangafree",
       "name": "Mangafree",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangafree.info",
       "icon": "icons/en.mangafree.png",
       "script": "dist/en.mangafree.js",
-      "sha256": "671736c6a0b822bf265dc4d256d113fe3feb6baa54946feebffc5dfbb20f62be",
+      "sha256": "c14b30ff6662f2061ffaf7be65ba38f80fad93e2b17dca7488c21f0359097497",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:26.763Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.mangagg",
       "name": "MangaGG",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangagg.com",
       "icon": "icons/en.mangagg.png",
       "script": "dist/en.mangagg.js",
-      "sha256": "c50dec594af07315f0688fc9517b73e8278861312a3315ced7d7ad6c7b82ecc3",
+      "sha256": "f23a2d1faf517c43e755002b3a0c6626885ee8bb098b7de4e7bc8aa176bf03a8",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:27.187Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -966,16 +966,16 @@
       "id": "en.mangahot",
       "name": "MangaHot",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangahot.org",
       "icon": "icons/en.mangahot.png",
       "script": "dist/en.mangahot.js",
-      "sha256": "41a4b74650eebcac6b172527bcf558129b41de77102e573847ae83e0b826897b",
+      "sha256": "df60f502afc70786eb5d54c2663cff48054cfd89f7eeb001c34cef1e18b13b6c",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:27.717Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1014,16 +1014,16 @@
       "id": "en.mangamaniacs",
       "name": "MangaManiacs",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangamaniacs.org",
       "icon": "icons/en.mangamaniacs.png",
       "script": "dist/en.mangamaniacs.js",
-      "sha256": "8f5ab377e8e9af7f46eed0cfeb6a1b037e2497c80a837ce8cd4d1aeeabf47a0b",
+      "sha256": "c43d3d7e5ebf223e6033a419a6b16f5a81d8723f6bce07cc1f655aca4982e9bf",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:31.882Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1078,16 +1078,16 @@
       "id": "en.mangaowlio",
       "name": "MangaOwl.io (unoriginal)",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangaowl.io",
       "icon": "icons/en.mangaowlio.png",
       "script": "dist/en.mangaowlio.js",
-      "sha256": "2fa24194df4c7910564f07160d1b6ee5f6a98f2afdd7d7d8385f347af18fe532",
+      "sha256": "e971555005bbe49f157c745e7f38a41341c639378022ecb84490910a02668573",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:37.703Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1110,16 +1110,16 @@
       "id": "en.mangaparktv",
       "name": "MangaPark.tv (unoriginal)",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://mangapark.tv",
       "icon": "icons/en.mangaparktv.png",
       "script": "dist/en.mangaparktv.js",
-      "sha256": "aa0ab4f6f74e9f992426eb02f2731237b9f79bb448abc0ef89acba4b2b5ef65d",
+      "sha256": "c3281b4dc85985a947e8d08c84bdd323d53d557e463df9bcb2916f5bc7316b14",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:38.288Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1158,32 +1158,32 @@
       "id": "en.mangareadorg",
       "name": "MangaRead",
       "lang": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://www.mangaread.org",
       "icon": "icons/en.mangareadorg.png",
       "script": "dist/en.mangareadorg.js",
-      "sha256": "0218b944ac19b69c6152088fd6ddcb1d7667dc31843442bf38189a5a6e540b7b",
+      "sha256": "1b3bdb355103d3ac2db4aea8b4dbf18554075308483790cf63fb296ca7800617",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:40.558Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.mangasushi",
       "name": "Mangasushi",
       "lang": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://mangasushi.org",
       "icon": "icons/en.mangasushi.png",
       "script": "dist/en.mangasushi.js",
-      "sha256": "36d33c4d1b0b091a23ea49a1f65f553f46e7951bf9fd4a7136c27fe4673dadad",
+      "sha256": "ab02f9600d30f2c39fa1b8f7b8aa0b1d3405da55e4eb6f601206aef5a0f61635",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:43.784Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1219,51 +1219,35 @@
       }
     },
     {
-      "id": "en.mangatrend",
-      "name": "Manga Trend",
-      "lang": "en",
-      "version": "1.0.0",
-      "runtime": 1,
-      "nsfw": false,
-      "baseUrl": "https://mangatrend.org",
-      "icon": "icons/en.mangatrend.png",
-      "script": "dist/en.mangatrend.js",
-      "sha256": "abf145bffb31d9b58b8ad2b551679729182adbb11310eda85859a27c81b0f66e",
-      "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:10:52.158Z"
-      }
-    },
-    {
       "id": "en.manhuahot",
       "name": "ManhuaHot",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://manhuahot.com",
       "icon": "icons/en.manhuahot.png",
       "script": "dist/en.manhuahot.js",
-      "sha256": "5ac99f0d974445b4c89a1a2fdcb9c01f12ba1c80120f54d92cdd3dcb806828dd",
+      "sha256": "9a6233c163e66ef79d026ed6d653d0b8be912f0ab8ff2c8ec56079477cf36cb2",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:52.483Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.manhuaplus",
       "name": "ManhuaPlus",
       "lang": "en",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://manhuaplus.com",
       "icon": "icons/en.manhuaplus.png",
       "script": "dist/en.manhuaplus.js",
-      "sha256": "a723d61a9e7484699a9d6df885666d01d9c6ec7e53bd180c797a73afe3f87d34",
+      "sha256": "3166dcf964af079e9f70ca3609955aaab8f891507e1971f4868b84a4dbc54f7f",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:10:52.656Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1334,16 +1318,16 @@
       "id": "en.manhwaclub",
       "name": "ManhwaClub",
       "lang": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://manhwaclub.net",
       "icon": "icons/en.manhwaclub.png",
       "script": "dist/en.manhwaclub.js",
-      "sha256": "116f651e9c3e1593eb7433d1a9f681170b999c446151696717d6eae41c5822c3",
+      "sha256": "418b65640a3093134ec71b842795d94dfa4cb675ca7ca0d32b8b0393f792e7e4",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:02.081Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1366,48 +1350,32 @@
       "id": "en.manhwaden",
       "name": "Manhwaden",
       "lang": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://www.manhwaden.com",
       "icon": "icons/en.manhwaden.png",
       "script": "dist/en.manhwaden.js",
-      "sha256": "b65a90851f82def58be3a6f223657bb4fe98bb539b07d080f2c4d421e53552f3",
+      "sha256": "9930209bde7b0b3c48a37c52920e3b8feafdf8f9104defa9296c7198280f6657",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:11:04.405Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.manhwahubto",
       "name": "ManhwaHub.to",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://manhwahub.to",
       "icon": "icons/en.manhwahubto.png",
       "script": "dist/en.manhwahubto.js",
-      "sha256": "e637d09656fa4603e14fa4001a6bde202d5606c1c24f53166d271a48c96c4077",
+      "sha256": "acb7bf542582be75fc2f990a96374e15a119492937bedef25f67a1e07b4ca0fb",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:04.568Z"
-      }
-    },
-    {
-      "id": "en.manhwanex",
-      "name": "ManhwaNex",
-      "lang": "en",
-      "version": "1.0.0",
-      "runtime": 1,
-      "nsfw": false,
-      "baseUrl": "https://manhwanex.com",
-      "icon": "icons/en.manhwanex.png",
-      "script": "dist/en.manhwanex.js",
-      "sha256": "dd6d66084bd97a91ff5d80c8764996ce689cf48284413d82b33a838fa67724f5",
-      "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:06.553Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1430,32 +1398,32 @@
       "id": "en.manhwareads",
       "name": "Manhwa Reads",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://manhwareads.com",
       "icon": "icons/en.manhwareads.png",
       "script": "dist/en.manhwareads.js",
-      "sha256": "7fad4777d3f011586859bccf1550ff0c8be9e1c0f3567be52eac3b9b4419bb6f",
+      "sha256": "3432c6874c715105812cec639b2772979855dc0bb529666be77c7f6781069649",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:11:09.035Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.manhwatop",
       "name": "Manhwatop",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://manhwatop.com",
       "icon": "icons/en.manhwatop.png",
       "script": "dist/en.manhwatop.js",
-      "sha256": "3145de0687eff013e7eff0107afc21636c800f390a763f184d0fd29eec43cb6f",
+      "sha256": "8bf22849110995fb739b7eb4395187fe16585b99c5b27438a0e3a461b937cce7",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:11:09.135Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1510,16 +1478,16 @@
       "id": "en.nyanukafe",
       "name": "Nyanu Kafe",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://nyanukafe.com",
       "icon": "icons/en.nyanukafe.png",
       "script": "dist/en.nyanukafe.js",
-      "sha256": "73c7ab61a567bf0a7c92ec816e7c520d5f119f0662b93cd5ad7eee1e9082c71e",
+      "sha256": "d1b1e7f83925b1b94343e92ce4e58422c465f6e515fcade44b168acfd3dcd799",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:15.912Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1542,16 +1510,16 @@
       "id": "en.octopusmanga",
       "name": "OctopusManga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://octopusmanga.com",
       "icon": "icons/en.octopusmanga.png",
       "script": "dist/en.octopusmanga.js",
-      "sha256": "3d0678dd222fad08d713901d2415029700e288be05e2a4a7e0f8af81885cf22f",
+      "sha256": "b2217581083926c66db14b22a97012f9b06624e22f01176e00f70d738d4a39bd",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:21.433Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1606,16 +1574,16 @@
       "id": "en.orchisasia",
       "name": "Orchisasia",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://www.orchisasia.org",
       "icon": "icons/en.orchisasia.png",
       "script": "dist/en.orchisasia.js",
-      "sha256": "8b764bd074da4a182e5ebe832f303f7eee160209780e92ffe583d0ce3dce0156",
+      "sha256": "505bf1aaefb519f2bfe29955e513ea0128904dca5131506927606e1d29f4c61e",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:24.403Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1638,48 +1606,48 @@
       "id": "en.paritehaber",
       "name": "Paritehaber",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://www.paritehaber.com",
       "icon": "icons/en.paritehaber.png",
       "script": "dist/en.paritehaber.js",
-      "sha256": "9a37437330605d86720ab97c0ebadbde9cfc7365c274c2cf8f4d66064310abeb",
+      "sha256": "58f8ac4ce6919643bf5b04a7cab2d7cce7cc74ec003212a7f0ee5fac510398a4",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:11:28.407Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.petrotechsociety",
       "name": "Petrotechsociety",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://www.petrotechsociety.org",
       "icon": "icons/en.petrotechsociety.png",
       "script": "dist/en.petrotechsociety.js",
-      "sha256": "886b9e46b914b802d692935f050b75d2b2f7ff7b590f72a6829e4c25ddc946a1",
+      "sha256": "d411806b6253aaace09c188ca1e01707516a4b5fe0626a92a073c056b74c4a3e",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:28.521Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.pornhwaz",
       "name": "Pornhwaz",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://www.pornhwaz.com",
       "icon": "icons/en.pornhwaz.png",
       "script": "dist/en.pornhwaz.js",
-      "sha256": "3c44d47155088349a4dc473a689c9117ca1d6171932ccee72ea9491eaa718941",
+      "sha256": "61ae83a1e40e25fdbabeeb93816cc59cbb84abd13f513050f20bd8247d5335c5",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:11:31.473Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1718,16 +1686,16 @@
       "id": "en.ritharscans",
       "name": "RitharScans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://ritharscans.com",
       "icon": "icons/en.ritharscans.png",
       "script": "dist/en.ritharscans.js",
-      "sha256": "053e09caac127f966d380d0463bd80c3c0d266a699a40666b409d5b13712df9d",
+      "sha256": "e9de19f8b21ecddbd022d0e843f7fe8d20ea3bb64b35e6a04486255d65fd0d7e",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:38.165Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1766,32 +1734,32 @@
       "id": "en.rubycomics",
       "name": "Ruby Comics",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://rubycomics.net",
       "icon": "icons/en.rubycomics.png",
       "script": "dist/en.rubycomics.js",
-      "sha256": "bc031d12f48aa32d4a2d1cb53aaa9d8a9f61b85027a558ae2b47559d91578134",
+      "sha256": "fd69cc4e445c4ec93397d6c821c893d746185e0739b274b524672aaa69a441c0",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:42.506Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.s2manga",
       "name": "S2Manga",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://s2read.com",
       "icon": "icons/en.s2manga.png",
       "script": "dist/en.s2manga.js",
-      "sha256": "a5326f46fdd75c87087b561b49d17adf0afc6cd47a8dade9e565458aad4ac0b9",
+      "sha256": "36e49f3ecc22d89581d28de26822b6720e11c2df2f22fec175a3ebc1c55975e3",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:43.044Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1814,48 +1782,48 @@
       "id": "en.sirenscans",
       "name": "Siren Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
-      "baseUrl": "https://sirenscans.com",
+      "baseUrl": "https://sirenscans.net",
       "icon": "icons/en.sirenscans.png",
       "script": "dist/en.sirenscans.js",
-      "sha256": "d89e29e823cd2325987e81866d351c81dbe6f049fa8031ffc64d64a4912ee2e6",
+      "sha256": "15015428afc1bd190d1ea8ac87b720dcf60330e81cb3d54218d05786c92c1b93",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:44.708Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.sleepytranslations",
       "name": "Sleepy Translations",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://sleepytranslations.com",
       "icon": "icons/en.sleepytranslations.png",
       "script": "dist/en.sleepytranslations.js",
-      "sha256": "de3febd3dfea1c0e42a2dde60ecb5a90d0d998618fb9d7c01cb01d78bc16ea4a",
+      "sha256": "75217a13fdd8a60c3044b6b7eb07524dc96efc432dd9994fd28d7c6e38040029",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:11:50.034Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.suryascans",
       "name": "Genz Toons",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
-      "baseUrl": "https://genztoons.org",
+      "baseUrl": "https://genztoons.net",
       "icon": "icons/en.suryascans.png",
       "script": "dist/en.suryascans.js",
-      "sha256": "28a5ce7c968a80d6b84de50e982db97dcf5ce3ea59505a6cf256cd673a771c56",
+      "sha256": "9613e4ff55effec6b7b15ceca6cd8a2dbb780590a9aeb5b703b10709e1867f5d",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:11:55.531Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1878,16 +1846,16 @@
       "id": "en.timelesstoons",
       "name": "TimelessToons",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
-      "baseUrl": "https://timelesstoons.org",
+      "baseUrl": "https://timelesstoons.net",
       "icon": "icons/en.timelesstoons.png",
       "script": "dist/en.timelesstoons.js",
-      "sha256": "692f37839f897c0d9cda1242f30f28defda770db471ea755ee302a40214e61b5",
+      "sha256": "eb3f6ad408cd8fe3b066c8d87426c4d415ea2a5cb75b4acc6bf13aec5192b3af",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:12:02.862Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1910,48 +1878,48 @@
       "id": "en.toonily",
       "name": "Toonily",
       "lang": "en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://toonily.com",
       "icon": "icons/en.toonily.png",
       "script": "dist/en.toonily.js",
-      "sha256": "ba4acbbb698ccd857dce3815da04098d6691dd60cbf2a04e3a30fd585238557f",
+      "sha256": "9d909a5442581f917d163242d3a0717978177bba89a421571a46c8885beaf6bc",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:12:07.133Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.toonizy",
       "name": "Toonizy",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://toonizy.com",
       "icon": "icons/en.toonizy.png",
       "script": "dist/en.toonizy.js",
-      "sha256": "110fb545112e80929761cbd25d2ee2759d552c11e52149829dbe565c2e59e102",
+      "sha256": "559bc5c2e8034719432c1fe92476b310cab8a99bcf76ab05baabc1c5e49903cc",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:12:07.226Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.tritiniascans",
       "name": "TritiniaScans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://tritinia.org",
       "icon": "icons/en.tritiniascans.png",
       "script": "dist/en.tritiniascans.js",
-      "sha256": "5730214f5990dface141f17aeedfb2c12e284887a358dbbccb0b721d1a8120e9",
+      "sha256": "342af3bde1cc4a0d5d6efffd09c2ecc2eb29e07074211b689d0682c8c21597a9",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:12:29.339Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1990,16 +1958,16 @@
       "id": "en.wearehunger",
       "name": "KokoMangas",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://kokomangas.com",
       "icon": "icons/en.wearehunger.png",
       "script": "dist/en.wearehunger.js",
-      "sha256": "5f579ae1f47472cb951818281fc266fe12fdc01acd656f40a9a50d37184493b1",
+      "sha256": "7e27f2e1cb02a69a28d7c3132913b804d1ccb7b27de4c2a32384022d7124b4d6",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:12:37.446Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -2038,64 +2006,48 @@
       "id": "en.writerscans",
       "name": "Writer Scans",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://writerscans.com",
       "icon": "icons/en.writerscans.png",
       "script": "dist/en.writerscans.js",
-      "sha256": "375ac6c59fd10f499d482a619554f8ac21ce0f87d3efa8bf109647eb79847777",
+      "sha256": "23dfaef8d40872ad39e347774faaf567fd9db07f4355fa614ac11b0256573c29",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:12:45.522Z"
-      }
-    },
-    {
-      "id": "en.wuxiaworld",
-      "name": "WuxiaWorld",
-      "lang": "en",
-      "version": "1.0.0",
-      "runtime": 1,
-      "nsfw": false,
-      "baseUrl": "https://wuxiaworld.site",
-      "icon": "icons/en.wuxiaworld.png",
-      "script": "dist/en.wuxiaworld.js",
-      "sha256": "984aef2687843f96a040e2d36cb5b8cb88b9d70f313d992a9fc5de5f45a20ad9",
-      "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:12:48.550Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.yakshacomics",
       "name": "YakshaComics",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://yakshacomics.com",
       "icon": "icons/en.yakshacomics.png",
       "script": "dist/en.yakshacomics.js",
-      "sha256": "f2c389a20eba2248d90cc986a30b5f5ba5823646cd965583daa1c788ca78dab6",
+      "sha256": "49e83943a73b52dc1c280b3d4aa46d54b28d5425c90a6b95915e9e4c2f9612df",
       "health": {
-        "status": "unverified",
-        "checkedAt": "2026-12-16T02:12:48.682Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
       "id": "en.yaoihub",
       "name": "Yaoihub",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": true,
-      "baseUrl": "https://yaoihub.org",
+      "baseUrl": "https://yaoihub.io",
       "icon": "icons/en.yaoihub.png",
       "script": "dist/en.yaoihub.js",
-      "sha256": "de9ddcc5c787cd8869db4f6231ef8d3d3abc3bc3894e83f0c47af3f92ca4a2ac",
+      "sha256": "62d881a60a2805c7fc80a7dcf3b9b31fd47790d981742694ae8da8a3648d4bfd",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:12:48.801Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {

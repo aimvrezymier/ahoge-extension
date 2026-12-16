@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.mangaball","name":"MangaBall","lang":"en","version":"1.0.0","nsfw":false,"baseUrl":"https://mangaball.com","upstream":"src/all/mangaball"};
+const META = {"id":"en.mangaball","name":"MangaBall","lang":"en","version":"1.0.1","nsfw":false,"baseUrl":"https://mangaball.com","upstream":"src/all/mangaball"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -149,12 +149,36 @@ const ADULT = [
   { value: "no_18", label: "Hide adult titles" },
 ];
 
+// The API matches a single code as the site stores it, e.g. "cn" rather than "zh" for most Chinese titles.
+const ORIGINAL_LANGUAGES = [
+  { value: "", label: "All" },
+  { value: "ja", label: "Japanese" },
+  { value: "ko", label: "Korean" },
+  { value: "cn", label: "Chinese" },
+  { value: "en", label: "English" },
+  { value: "tl", label: "Filipino" },
+  { value: "fr", label: "French" },
+  { value: "de", label: "German" },
+  { value: "id", label: "Indonesian" },
+  { value: "it", label: "Italian" },
+  { value: "ms", label: "Malay" },
+  { value: "pl", label: "Polish" },
+  { value: "pt-br", label: "Portuguese (BR)" },
+  { value: "ru", label: "Russian" },
+  { value: "es", label: "Spanish" },
+  { value: "sv", label: "Swedish" },
+  { value: "th", label: "Thai" },
+  { value: "vi", label: "Vietnamese" },
+];
+
 function filters() {
   return [
     { type: "sort", key: "sort", name: "Sort", options: SORTS },
     { type: "select", key: "status", name: "Status", options: STATUSES },
     { type: "select", key: "type", name: "Type", options: TYPES },
     { type: "select", key: "adult", name: "Adult content", options: ADULT },
+    { type: "checkbox", key: "translated", name: "Only titles with chapters in English", default: true },
+    { type: "select", key: "original", name: "Original language", options: ORIGINAL_LANGUAGES },
   ];
 }
 
@@ -168,6 +192,9 @@ async function searchAdvanced(q, page, f) {
   if (q) pairs.push(["keyword", q.trim()]);
   if (opts.type) pairs.push(["type", opts.type]);
   if (opts.status) pairs.push(["status", opts.status]);
+  // Popular and Latest pass no filters, so they only list titles translated to English.
+  if (opts.translated !== false) pairs.push(["chapterLanguage", "en"]);
+  if (opts.original) pairs.push(["originalLanguage", opts.original]);
   const json = await api("/title/search-advanced?" + query(pairs));
   const p = json.pagination || {};
   return { manga: (json.data || []).map(stub), hasNextPage: p.page < p.total_pages };

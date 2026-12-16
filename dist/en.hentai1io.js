@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.hentai1io","name":"Hentai1.io","lang":"en","version":"1.0.0","nsfw":true,"baseUrl":"https://hentai1.io","template":"madara","upstream":"src/en/hentai1io"};
+const META = {"id":"en.hentai1io","name":"Hentai1.io","lang":"en","version":"1.0.1","nsfw":true,"baseUrl":"https://hentai1.io","template":"madara","upstream":"src/en/hentai1io"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -103,13 +103,221 @@ function ensureOk(response) {
   return response;
 }
 
+// ---- WP Manga chapter-protector ----
+// Pages are a CryptoJS AES passphrase blob ({ct, iv, s}): key and iv come from OpenSSL's
+// EVP_BytesToKey (MD5) over the page's nonce and salt, then AES-256-CBC with PKCS#7 padding.
+// The host has no crypto, so MD5 and AES decryption are written out here.
+const madaraProtector = (function () {
+  const K = [];
+  for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  const R = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+
+  function md5(bytes) {
+    const len = bytes.length;
+    const n = (((len + 8) >>> 6) + 1) * 16;
+    const w = [];
+    for (let i = 0; i < n; i++) w[i] = 0;
+    for (let i = 0; i < len; i++) w[i >> 2] |= bytes[i] << ((i % 4) * 8);
+    w[len >> 2] |= 0x80 << ((len % 4) * 8);
+    w[n - 2] = (len * 8) | 0;
+    w[n - 1] = Math.floor(len / 536870912) | 0;
+    let a0 = 0x67452301;
+    let b0 = 0xefcdab89 | 0;
+    let c0 = 0x98badcfe | 0;
+    let d0 = 0x10325476;
+    for (let i = 0; i < n; i += 16) {
+      let a = a0;
+      let b = b0;
+      let c = c0;
+      let d = d0;
+      for (let j = 0; j < 64; j++) {
+        let f;
+        let g;
+        if (j < 16) {
+          f = (b & c) | (~b & d);
+          g = j;
+        } else if (j < 32) {
+          f = (d & b) | (~d & c);
+          g = (5 * j + 1) % 16;
+        } else if (j < 48) {
+          f = b ^ c ^ d;
+          g = (3 * j + 5) % 16;
+        } else {
+          f = c ^ (b | ~d);
+          g = (7 * j) % 16;
+        }
+        const s = R[(j >> 4) * 4 + (j % 4)];
+        const x = (a + f + K[j] + w[i + g]) | 0;
+        a = d;
+        d = c;
+        c = b;
+        b = (b + ((x << s) | (x >>> (32 - s)))) | 0;
+      }
+      a0 = (a0 + a) | 0;
+      b0 = (b0 + b) | 0;
+      c0 = (c0 + c) | 0;
+      d0 = (d0 + d) | 0;
+    }
+    const out = [];
+    for (const v of [a0, b0, c0, d0]) for (let k = 0; k < 4; k++) out.push((v >>> (k * 8)) & 0xff);
+    return out;
+  }
+
+  const SBOX = [];
+  const INV = [];
+  (function () {
+    const rotl = (x, s) => ((x << s) | (x >>> (8 - s))) & 0xff;
+    let p = 1;
+    let q = 1;
+    do {
+      p = (p ^ (p << 1) ^ (p & 0x80 ? 0x1b : 0)) & 0xff;
+      q ^= q << 1;
+      q ^= q << 2;
+      q ^= q << 4;
+      q &= 0xff;
+      if (q & 0x80) q ^= 0x09;
+      const x = q ^ rotl(q, 1) ^ rotl(q, 2) ^ rotl(q, 3) ^ rotl(q, 4) ^ 0x63;
+      SBOX[p] = x;
+      INV[x] = p;
+    } while (p !== 1);
+    SBOX[0] = 0x63;
+    INV[0x63] = 0;
+  })();
+  const xtime = (x) => ((x << 1) ^ (x & 0x80 ? 0x1b : 0)) & 0xff;
+  function gmul(a, b) {
+    let r = 0;
+    while (b) {
+      if (b & 1) r ^= a;
+      a = xtime(a);
+      b >>= 1;
+    }
+    return r;
+  }
+  const M9 = [];
+  const M11 = [];
+  const M13 = [];
+  const M14 = [];
+  for (let i = 0; i < 256; i++) {
+    M9[i] = gmul(i, 9);
+    M11[i] = gmul(i, 11);
+    M13[i] = gmul(i, 13);
+    M14[i] = gmul(i, 14);
+  }
+
+  // AES-256 key schedule: 60 words of 4 bytes.
+  function expandKey(key) {
+    const w = [];
+    for (let i = 0; i < 8; i++) w[i] = key.slice(i * 4, i * 4 + 4);
+    let rcon = 1;
+    for (let i = 8; i < 60; i++) {
+      let t = w[i - 1].slice();
+      if (i % 8 === 0) {
+        t = [SBOX[t[1]] ^ rcon, SBOX[t[2]], SBOX[t[3]], SBOX[t[0]]];
+        rcon = xtime(rcon);
+      } else if (i % 8 === 4) {
+        t = t.map((b) => SBOX[b]);
+      }
+      w[i] = w[i - 8].map((b, k) => b ^ t[k]);
+    }
+    return w;
+  }
+
+  function decryptBlock(w, input) {
+    const s = input.slice();
+    const addKey = (round) => {
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) s[r + 4 * c] ^= w[round * 4 + c][r];
+    };
+    const invShiftSub = () => {
+      const t = s.slice();
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) s[r + 4 * c] = INV[t[r + 4 * ((c - r + 4) % 4)]];
+    };
+    addKey(14);
+    for (let round = 13; round > 0; round--) {
+      invShiftSub();
+      addKey(round);
+      for (let c = 0; c < 4; c++) {
+        const a0 = s[4 * c];
+        const a1 = s[4 * c + 1];
+        const a2 = s[4 * c + 2];
+        const a3 = s[4 * c + 3];
+        s[4 * c] = M14[a0] ^ M11[a1] ^ M13[a2] ^ M9[a3];
+        s[4 * c + 1] = M9[a0] ^ M14[a1] ^ M11[a2] ^ M13[a3];
+        s[4 * c + 2] = M13[a0] ^ M9[a1] ^ M14[a2] ^ M11[a3];
+        s[4 * c + 3] = M11[a0] ^ M13[a1] ^ M9[a2] ^ M14[a3];
+      }
+    }
+    invShiftSub();
+    addKey(0);
+    return s;
+  }
+
+  function aes256CbcDecrypt(key, iv, data) {
+    if (data.length === 0 || data.length % 16) throw new Error("chapter-protector: bad ciphertext length");
+    const w = expandKey(key);
+    const out = [];
+    let prev = iv;
+    for (let i = 0; i < data.length; i += 16) {
+      const block = data.slice(i, i + 16);
+      const plain = decryptBlock(w, block);
+      for (let k = 0; k < 16; k++) out.push(plain[k] ^ prev[k]);
+      prev = block;
+    }
+    const pad = out[out.length - 1];
+    if (pad < 1 || pad > 16) throw new Error("chapter-protector: bad padding (wrong key?)");
+    return out.slice(0, out.length - pad);
+  }
+
+  const bytesOf = (latin1) => latin1.split("").map((ch) => ch.charCodeAt(0) & 0xff);
+  const latin1Of = (bytes) => {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 4096) s += String.fromCharCode.apply(null, bytes.slice(i, i + 4096));
+    return s;
+  };
+  const utf8Bytes = (text) => bytesOf(unescape(encodeURIComponent(text)));
+  const hexBytes = (hex) => (String(hex).match(/[0-9a-f]{2}/gi) || []).map((h) => parseInt(h, 16));
+
+  // EVP_BytesToKey(MD5, 1 round): 32-byte key then 16-byte iv.
+  function decrypt(blob, password) {
+    const pass = utf8Bytes(password);
+    const salt = hexBytes(blob.s);
+    let material = [];
+    let prev = [];
+    while (material.length < 48) {
+      prev = md5(prev.concat(pass, salt));
+      material = material.concat(prev);
+    }
+    const plain = aes256CbcDecrypt(material.slice(0, 32), material.slice(32, 48), bytesOf(atob(blob.ct)));
+    return decodeURIComponent(escape(latin1Of(plain)));
+  }
+
+  // The script is inline or a data:text/javascript;base64 src.
+  function pagesFrom(el) {
+    const src = el.attr("src");
+    const script = /^data:text\/javascript;base64,/.test(src)
+      ? decodeURIComponent(escape(atob(src.slice(src.indexOf(",") + 1))))
+      : el.data() || el.html();
+    const pass = /wpmangaprotectornonce\s*=\s*'([^']*)'/.exec(script);
+    const data = /chapter_data\s*=\s*'([^']*)'/.exec(script);
+    if (!pass || !data) throw new Error("chapter-protector: data not found");
+    let out = JSON.parse(decrypt(JSON.parse(data[1].replace(/\\\//g, "/")), pass[1]));
+    if (typeof out === "string") out = JSON.parse(out);
+    if (!Array.isArray(out)) throw new Error("chapter-protector: unexpected page list");
+    return out.map((u) => String(u).trim()).filter(Boolean);
+  }
+
+  return { md5, decrypt, pagesFrom };
+})();
+
 // Madara (WordPress "WP Manga" theme). Port of keiyoushi lib-multisrc/madara (Apache-2.0).
 function Madara(config) {
   const c = Object.assign(
     {
       pageSize: 25,
       filterNonMangaItems: true,
-      chapterMode: "mangaAjax", // "mangaPage" | "adminAjax" | "mangaAjax"
+      chapterMode: "mangaAjax", // "mangaPage" | "adminAjax" | "mangaAjax" | "mangaAjaxPaginated"
+      chapterPageParam: "t", // query parameter that pages ajax/chapters/ in "mangaAjaxPaginated"
+      headers: {}, // extra headers for every request, e.g. a Cookie that picks a site layout
+      fallbackArchivePath: "manga", // paged archive used when admin-ajax load-more fails or is empty
       archiveSelector: "div.page-item-detail, .manga__item, .c-tabs-item__content",
       archiveUrlSelector: ".post-title a",
       titleSelector: "div.post-title h3, div.post-title h1, #manga-title > h1",
@@ -122,13 +330,14 @@ function Madara(config) {
       genreSelector: "div.genres-content a, div.tags-content a",
       chapterSelector: "li.wp-manga-chapter",
       chapterDateSelector: "span.chapter-release-date",
+      chapterNameSelector: null, // element inside the chapter holding just its name, when the link holds more
       pageSelector: "div.page-break, li.blocks-gallery-item, .reading-content .text-left:not(:has(.blocks-gallery-item))",
     },
     config,
   );
   const base = c.baseUrl.replace(/\/$/, "");
-  const referer = { Referer: base + "/" };
-  const xhr = { "X-Requested-With": "XMLHttpRequest", Referer: base + "/" };
+  const referer = Object.assign({ Referer: base + "/" }, c.headers);
+  const xhr = Object.assign({ "X-Requested-With": "XMLHttpRequest", Referer: base + "/" }, c.headers);
 
   async function getDocument(url) {
     const res = ensureOk(await http.get(url, { headers: referer }));
@@ -207,7 +416,8 @@ function Madara(config) {
             break;
           }
         }
-        const name = link.ownText() || link.text();
+        const named = c.chapterNameSelector ? el.selectFirst(c.chapterNameSelector) : null;
+        const name = named ? named.text() : link.ownText() || link.text();
         return { url: pathOf(href), name, number: chapterNumber(name), date, scanlator: null };
       })
       .filter(Boolean);
@@ -308,25 +518,55 @@ function Madara(config) {
 
   const hasNextLink = (doc) => Boolean(doc.selectFirst("a.nextpostslink, .nav-previous a, a.next.page-numbers"));
 
-  async function search(q, page, f) {
-    if (!c.archivePath && !hasFilters(f)) return loadMore(page, { "vars[s]": q });
+  // Many sites now block or empty admin-ajax load-more; their paged archive and search page still work.
+  async function viaLoadMore(page, vars, fallback) {
+    let res = null;
+    let error = null;
+    try {
+      res = await loadMore(page, vars);
+    } catch (e) {
+      if (e instanceof CloudflareError) throw e;
+      error = e;
+    }
+    if (res && res.manga.length) return res;
+    try {
+      return await fallback();
+    } catch (e) {
+      // An empty load-more page past the end is a real end of list, not a failure.
+      if (res) return res;
+      throw error || e;
+    }
+  }
+
+  async function searchPage(q, page, f) {
     const path = page > 1 ? "/page/" + page + "/" : "/";
     const doc = await getDocument(base + path + "?" + query(searchPairs(q, f || {})));
     const manga = parseArchive(doc);
     return { manga, hasNextPage: manga.length > 0 && hasNextLink(doc) };
   }
 
+  function search(q, page, f) {
+    if (!c.archivePath && !hasFilters(f)) return viaLoadMore(page, { "vars[s]": q }, () => searchPage(q, page, f));
+    return searchPage(q, page, f);
+  }
+
   // Paged archive (/<archivePath>/page/N/?m_orderby=…), for sites whose admin-ajax is challenged.
-  async function archivePage(page, order) {
-    const path = "/" + c.archivePath + "/" + (page > 1 ? "page/" + page + "/" : "");
+  async function archivePage(page, order, archivePath) {
+    const path = "/" + (archivePath || c.archivePath) + "/" + (page > 1 ? "page/" + page + "/" : "");
     const doc = await getDocument(base + path + "?m_orderby=" + order);
     const manga = parseArchive(doc);
     return { manga, hasNextPage: manga.length > 0 && hasNextLink(doc) };
   }
 
   return {
-    popular: (page) => (c.archivePath ? archivePage(page, "views") : loadMore(page, sortBy("_wp_manga_views"))),
-    latest: (page) => (c.archivePath ? archivePage(page, "latest") : loadMore(page, sortBy("_latest_update"))),
+    popular: (page) =>
+      c.archivePath
+        ? archivePage(page, "views")
+        : viaLoadMore(page, sortBy("_wp_manga_views"), () => archivePage(page, "views", c.fallbackArchivePath)),
+    latest: (page) =>
+      c.archivePath
+        ? archivePage(page, "latest")
+        : viaLoadMore(page, sortBy("_latest_update"), () => archivePage(page, "latest", c.fallbackArchivePath)),
     search,
     filters,
 
@@ -363,7 +603,22 @@ function Madara(config) {
         if (!id) throw new Error("Madara post id not found on " + url);
         return parseChapters(await postDocument(base + "/wp-admin/admin-ajax.php", { action: "manga_get_chapters", manga: id }));
       }
-      return parseChapters(await postDocument(base + url.replace(/\/$/, "") + "/ajax/chapters/", {}));
+      const ajaxUrl = base + url.replace(/\/$/, "") + "/ajax/chapters/";
+      if (c.chapterMode === "mangaAjaxPaginated") {
+        // ajax/chapters/?t=N returns one page of the list; stop on a 404, an empty page or a repeat.
+        const all = [];
+        let last = null;
+        for (let page = 1; ; page++) {
+          const res = await http.post(ajaxUrl + "?" + query([[c.chapterPageParam, page]]), { headers: xhr, body: {} });
+          if (res.status === 404) break;
+          const chapters = parseChapters(html.parse(ensureOk(res).body, res.url));
+          if (!chapters.length || chapters[chapters.length - 1].url === last) break;
+          for (const ch of chapters) all.push(ch);
+          last = chapters[chapters.length - 1].url;
+        }
+        return dedupeBy(all, (ch) => ch.url);
+      }
+      return parseChapters(await postDocument(ajaxUrl, {}));
     },
 
     async pages(url) {
@@ -374,11 +629,13 @@ function Madara(config) {
         else listUrl = url + (url.includes("?") ? "&" : "?") + "style=list";
         if (listUrl !== url) doc = await getDocument(base + listUrl);
       }
-      if (doc.selectFirst("#chapter-protector-data")) throw new Error("This chapter is protected (chapter-protector) and is not supported yet");
-      const urls = doc
-        .select(c.pageSelector)
-        .map((el) => imageUrl(el.selectFirst("img")))
-        .filter(Boolean);
+      const protector = doc.selectFirst("#chapter-protector-data");
+      const urls = protector
+        ? madaraProtector.pagesFrom(protector)
+        : doc
+            .select(c.pageSelector)
+            .map((el) => imageUrl(el.selectFirst("img")))
+            .filter(Boolean);
       // Some sites still print http:// image links; iOS blocks plain http, and the https copy is the same file.
       const secure = /^https:/i.test(base) ? urls.map((u) => u.replace(/^http:\/\//i, "https://")) : urls;
       return dedupeBy(secure, (u) => u).map((u) => ({ url: u, headers: { Referer: base + "/" } }));

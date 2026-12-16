@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.suryascans","name":"Genz Toons","lang":"en","version":"1.0.0","nsfw":false,"baseUrl":"https://genztoons.org","template":"keyoapp","upstream":"src/en/suryascans"};
+const META = {"id":"en.suryascans","name":"Genz Toons","lang":"en","version":"1.0.1","nsfw":false,"baseUrl":"https://genztoons.net","template":"keyoapp","upstream":"src/en/suryascans"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -142,7 +142,8 @@ function Keyoapp(config) {
   }
 
   const isNovel = (el) =>
-    el.select('[data-type="novel"], [data-type="Novel"]').length > 0 ||
+    // V2 Latest cards only mark novels with aria-label="Novel".
+    el.select('[data-type="novel"], [data-type="Novel"], [aria-label="Novel"], [aria-label="novel"]').length > 0 ||
     el.select("span").some((s) => /^novel$/i.test(s.ownText()));
 
   // style="background-image: url('…')"
@@ -421,5 +422,5 @@ function Keyoapp(config) {
 
 source = Keyoapp({
   baseUrl: META.baseUrl,
-  popularFromSearch: true,
+  layout: "v2",
 });

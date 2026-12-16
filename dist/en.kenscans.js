@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.kenscans","name":"Ken Scans","lang":"en","version":"1.0.0","nsfw":false,"baseUrl":"https://kencomics.com","template":"iken","upstream":"src/en/kenscans"};
+const META = {"id":"en.kenscans","name":"Ken Scans","lang":"en","version":"1.0.1","nsfw":false,"baseUrl":"https://kencomics.com","template":"renascans","upstream":"src/en/kenscans"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -103,193 +103,183 @@ function ensureOk(response) {
   return response;
 }
 
-// Iken theme (JSON API at api.<host>). Port of keiyoushi lib-multisrc/iken (Apache-2.0).
-// Manga urls are "/series/<slug>", chapter urls "/series/<slug>/<chapter slug>#<chapter id>".
-function Iken(config) {
+// Renascans theme (JSON API at <host>/api/v1). Port of keiyoushi lib-multisrc/renascans (Apache-2.0).
+// Manga urls are "/manga/<slug>", chapter urls "/manga/<slug>/chapter-<n>#<chapter id>".
+function Renascans(config) {
   const c = Object.assign(
     {
-      apiUrl: null, // defaults to https://api.<host>
-      perPage: 18,
-      sortPagesByFilename: false,
-      hideNovelsListedAsComics: false,
+      pageSize: 24,
+      showLocked: false, // coin chapters only open after unlocking them on the site
     },
     config,
   );
   const base = c.baseUrl.replace(/\/$/, "");
-  const api = (c.apiUrl || base.replace("https://", "https://api.")) + "/api";
-  const headers = { Referer: base + "/", Origin: base };
+  const api = base + "/api/v1";
+  const headers = { Referer: base + "/", Accept: "application/json" };
 
+  async function get(url) {
+    return ensureOk(await http.get(url, { headers }));
+  }
   async function getJson(url) {
-    const res = ensureOk(await http.get(url, { headers }));
-    return JSON.parse(res.body);
+    return JSON.parse((await get(url)).body);
   }
 
   const SORTS = [
-    { value: "lastChapterAddedAt", label: "Last chapter" },
-    { value: "totalViews", label: "Views" },
-    { value: "createdAt", label: "Date added" },
-    { value: "chaptersCount", label: "Chapter count" },
-    { value: "postTitle", label: "Title" },
+    { value: "newest", label: "Latest update" },
+    { value: "popular", label: "Popular" },
+    { value: "title", label: "A - Z" },
+    { value: "chapters", label: "Most chapters" },
   ];
-  const STATUSES = [
-    { value: "", label: "All" },
-    { value: "ONGOING", label: "Ongoing" },
-    { value: "COMPLETED", label: "Completed" },
-    { value: "CANCELLED", label: "Cancelled" },
-    { value: "DROPPED", label: "Dropped" },
-    { value: "COMING_SOON", label: "Coming soon" },
-    { value: "MASS_RELEASED", label: "Mass released" },
+  const AVAILABILITY = [
+    { value: "", label: "Any" },
+    { value: "on_sale", label: "On sale" },
+    { value: "full_price", label: "Full price" },
   ];
-  const TYPES = [
-    { value: "", label: "All" },
-    { value: "MANGA", label: "Manga" },
-    { value: "MANHUA", label: "Manhua" },
-    { value: "MANHWA", label: "Manhwa" },
+  const TEXT_FILTERS = [
+    { key: "min_chapters", name: "Minimum chapters" },
+    { key: "max_chapters", name: "Maximum chapters" },
+    { key: "created_after", name: "Added after (YYYY-MM-DD)" },
+    { key: "created_before", name: "Added before (YYYY-MM-DD)" },
   ];
+  const STATUS = { ongoing: "ongoing", completed: "completed", hiatus: "hiatus", cancelled: "cancelled", dropped: "cancelled" };
+  const statusOf = (s) => STATUS[String(s || "").toLowerCase()] || "unknown";
 
-  const isNovel = (p) => Boolean(p.isNovel) || String(p.seriesType || "").toLowerCase() === "novel";
-  const stub = (p) => ({ url: "/series/" + p.slug, title: p.postTitle, cover: p.featuredImage || "" });
+  // Site paths are used as they are when absolute, otherwise under /uploads/.
+  const uploadPath = (p) => (/^(https?:)?\//.test(p) ? p : "/uploads/" + p);
+  const absolute = (p) => {
+    const path = uploadPath(String(p));
+    if (/^https?:/.test(path)) return path;
+    if (path.indexOf("//") === 0) return "https:" + path;
+    return base + path;
+  };
+  // Covers come as an images.weserv.nl proxy url around the site's storage host.
+  function coverOf(p) {
+    if (!p) return "";
+    const url = absolute(p);
+    const m = /^https?:\/\/images\.weserv\.nl\/?\?(.*)$/.exec(url);
+    if (!m) return url;
+    const pair = m[1].split("&").filter((kv) => kv.indexOf("url=") === 0)[0];
+    if (!pair) return url;
+    const origin = decodeURIComponent(pair.slice(4)).replace(/^ssl:/, "");
+    return /^https?:/.test(origin) ? origin : "https://" + origin;
+  }
+  const typeGenre = (type) => (type ? String(type).charAt(0).toUpperCase() + String(type).slice(1) : null);
+  const genresOf = (m) => unique([typeGenre(m.type)].concat(m.genres || []).filter(Boolean));
 
-  let novelIds = null;
-  async function getNovelIds() {
-    if (novelIds) return novelIds;
-    const ids = new Set();
-    for (let page = 1; page <= 20; page++) {
-      const data = await getJson(api + "/posts?" + query([["page", page], ["perPage", 100]]));
-      const posts = data.novelPosts || [];
-      posts.forEach((p) => ids.add(p.id));
-      if (!posts.length || ids.size >= (data.novelTotalCount || 0)) break;
-    }
-    novelIds = ids;
-    return ids;
+  const stub = (m) => ({ url: "/manga/" + m.slug, title: String(m.title || "").trim(), cover: coverOf(m.cover) });
+  // "/manga/<slug>" (also "/series/<slug>" and Iken's old "slug#postId").
+  function slugOf(url) {
+    const parts = pathOf(url).split("#")[0].split("/").filter(Boolean);
+    if (parts.length >= 2 && (parts[0] === "manga" || parts[0] === "series")) return parts[1];
+    if (parts.length === 1) return parts[0];
+    throw new Error("Not a series url: " + url);
   }
 
-  // The API pages hold novels too; skip pages that hold nothing else (at most a few).
-  async function queryList(q, page, opts) {
-    const pairs = [["perPage", c.perPage], ["searchTerm", String(q || "").trim()]];
-    if (opts.status) pairs.push(["seriesStatus", opts.status]);
-    if (opts.type) pairs.push(["seriesType", opts.type]);
-    const sort = opts.sort || { value: "lastChapterAddedAt", ascending: false };
-    pairs.push(["orderBy", sort.value], ["orderDirection", sort.ascending ? "asc" : "desc"]);
-    const genres = opts.genres ? Object.keys(opts.genres).filter((k) => opts.genres[k]) : [];
-    if (genres.length) pairs.push(["genreIds", genres.join(",")]);
-    const novels = c.hideNovelsListedAsComics ? await getNovelIds() : new Set();
-    let p = page;
-    for (let tries = 0; tries < 5; tries++, p++) {
-      const data = await getJson(api + "/query?" + query(pairs.concat([["page", p]])));
-      const manga = (data.posts || []).filter((x) => !isNovel(x) && !novels.has(x.id)).map(stub);
-      const hasNextPage = (data.totalCount || 0) > p * c.perPage;
-      if (manga.length || !hasNextPage) return { manga, hasNextPage };
-    }
-    return { manga: [], hasNextPage: false };
+  async function list(page, q, f) {
+    const offset = (page - 1) * c.pageSize;
+    const pairs = [["limit", c.pageSize], ["offset", offset]];
+    pairs.push(["sort", (f && f.sort) || "popular"]);
+    const text = String(q || "").trim();
+    if (text) pairs.push(["q", text]);
+    const included = [];
+    const excluded = [];
+    const genres = (f && f.genres) || {};
+    Object.keys(genres).forEach((k) => {
+      if (genres[k] === 1) included.push(k);
+      if (genres[k] === 2) excluded.push(k);
+    });
+    if (included.length) pairs.push(["genres", included.join(",")]);
+    if (excluded.length) pairs.push(["exclude_genres", excluded.join(",")]);
+    if (f && f.availability) pairs.push(["availability", f.availability]);
+    TEXT_FILTERS.forEach((t) => {
+      const v = f && String(f[t.key] || "").trim();
+      if (v) pairs.push([t.key, v]);
+    });
+    const res = await get(api + "/manga?" + query(pairs));
+    const items = JSON.parse(res.body);
+    const manga = (Array.isArray(items) ? items : []).map(stub);
+    const total = parseInt(res.headers["x-total-count"], 10);
+    const hasNextPage = Number.isNaN(total) ? manga.length >= c.pageSize : offset + manga.length < total;
+    return { manga, hasNextPage };
   }
 
   let genreCache = null;
   async function filters() {
     if (!genreCache) {
       try {
-        const list = await getJson(api + "/genres");
-        genreCache = (Array.isArray(list) ? list : []).map((g) => ({ type: "checkbox", key: String(g.id), name: g.name }));
+        const data = await getJson(api + "/genres");
+        genreCache = (Array.isArray(data) ? data : []).map((g) => String(g.title || "").trim()).filter(Boolean);
       } catch (e) {
-        return baseFilters();
+        genreCache = null;
       }
     }
-    const out = baseFilters();
-    if (genreCache.length) out.push({ type: "group", key: "genres", name: "Genres", filters: genreCache });
+    const out = [{ type: "select", key: "sort", name: "Sort by", options: SORTS, default: "popular" }];
+    if (genreCache && genreCache.length) {
+      out.push({ type: "group", key: "genres", name: "Genres", filters: genreCache.map((g) => ({ type: "tristate", key: g, name: g })) });
+    }
+    out.push({ type: "select", key: "availability", name: "Availability", options: AVAILABILITY });
+    TEXT_FILTERS.forEach((t) => out.push({ type: "text", key: t.key, name: t.name }));
     return out;
   }
-  function baseFilters() {
-    return [
-      { type: "sort", key: "sort", name: "Sort", options: SORTS },
-      { type: "select", key: "status", name: "Status", options: STATUSES },
-      { type: "select", key: "type", name: "Type", options: TYPES },
-    ];
-  }
 
-  const slugOf = (url) => pathOf(url).split("/").filter(Boolean)[1];
-
-  async function post(url) {
-    const data = await getJson(api + "/post?" + query([["postSlug", slugOf(url)]]));
-    if (!data.post) throw new Error("Series not found: " + url);
-    if (isNovel(data.post)) throw new Error("Novels are unsupported");
-    return data;
-  }
+  const seriesJson = (url) => getJson(api + "/manga/" + encodeURIComponent(slugOf(url)));
 
   function chapterOf(slug, ch) {
-    const locked = ch.isLocked === true || ch.isTimeLocked === true || (ch.chapterPurchased === false && ch.price && ch.price !== 0);
-    const title = ch.title && String(ch.title).trim() ? " - " + ch.title : "";
-    const number = Number(ch.number);
+    const number = Number(ch.chapter_number);
+    const label = Number.isNaN(number) ? String(ch.chapter_number) : String(number);
+    const when = (ch.released_at && String(ch.released_at)) || ch.created_at;
     return {
-      url: "/series/" + slug + "/" + ch.slug + "#" + ch.id,
-      name: (locked ? "🔒 " : "") + "Chapter " + ch.number + title,
+      url: "/manga/" + slug + "/chapter-" + label + "#" + ch.id,
+      name: (ch.is_locked ? "🔒 " : "") + "Chapter " + label,
       number: Number.isNaN(number) ? -1 : number,
-      date: ch.createdAt ? parseDate(String(ch.createdAt).replace(/\.\d+/, "")) : null,
+      date: when ? parseDate(String(when).replace(/\.\d+/, "")) : null,
       scanlator: null,
-      locked,
     };
   }
 
-  const STATUS = { ONGOING: "ongoing", COMING_SOON: "ongoing", MASS_RELEASED: "ongoing", COMPLETED: "completed", CANCELLED: "cancelled", DROPPED: "cancelled" };
-
   return {
-    popular: (page) => queryList("", page, { sort: { value: "totalViews", ascending: false } }),
-    latest: (page) => queryList("", page, { sort: { value: "lastChapterAddedAt", ascending: false } }),
-    search: (q, page, f) => queryList(q, page, f || {}),
+    popular: (page) => list(page, "", { sort: "popular" }),
+    latest: (page) => list(page, "", { sort: "newest" }),
+    search: (q, page, f) => list(page, q, f || {}),
     filters,
 
     async details(url) {
-      const p = (await post(url)).post;
-      let description = p.postContent ? html.parse("<div>" + String(p.postContent).split("\n").join("<br>") + "</div>", base).text() : "";
-      if (p.alternativeTitles) description = (description + "\n\nAlternative Names: " + p.alternativeTitles).trim();
-      const type = { MANGA: "Manga", MANHUA: "Manhua", MANHWA: "Manhwa" }[p.seriesType];
+      const m = await seriesJson(url);
+      let description = m.description ? html.parse("<div>" + m.description + "</div>", base).text() : "";
+      if (m.release_year) description = ("Released: " + m.release_year + "\n\n" + description).trim();
+      if (m.alt_titles && String(m.alt_titles).trim()) description = (description + "\n\nAlternative Names: " + String(m.alt_titles).trim()).trim();
       return {
-        title: p.postTitle,
-        cover: p.featuredImage || "",
-        author: p.author || "",
-        artist: p.artist || "",
+        title: String(m.title || "").trim(),
+        cover: coverOf(m.cover),
+        author: String(m.author || "").trim(),
+        artist: String(m.artist || "").trim(),
         description,
-        genres: unique([type].concat((p.genres || []).map((g) => g.name))),
-        status: STATUS[p.seriesStatus] || "unknown",
+        genres: genresOf(m),
+        status: statusOf(m.status),
       };
     },
 
     async chapters(url) {
-      const data = await post(url);
-      const slug = data.post.slug;
-      let list = data.post.chapters || [];
-      // The post endpoint can truncate long series; the chapters endpoint has them all.
-      if (data.totalChapterCount && data.totalChapterCount > list.length) {
-        try {
-          const full = await getJson(api + "/chapters?" + query([["postId", data.post.id]]));
-          const more = (full.post && full.post.chapters) || [];
-          if (more.length > list.length) list = more;
-        } catch (e) {}
-      }
-      return list
-        .map((ch) => chapterOf(slug, ch))
-        .filter((ch) => !ch.locked)
-        .map((ch) => ({ url: ch.url, name: ch.name, number: ch.number, date: ch.date, scanlator: ch.scanlator }))
-        .sort((a, b) => b.number - a.number);
+      const m = await seriesJson(url);
+      const slug = m.slug || slugOf(url);
+      // The API lists oldest first.
+      return (m.chapters || [])
+        .filter((ch) => c.showLocked || !ch.is_locked)
+        .slice()
+        .reverse()
+        .map((ch) => chapterOf(slug, ch));
     },
 
     async pages(url) {
       const id = String(url).split("#")[1];
-      if (!id) throw new Error("Chapter id missing from " + url + "; refresh the chapter list");
-      const data = (await getJson(api + "/chapter?" + query([["chapterId", id]]))).chapter;
-      if (!data) throw new Error("Chapter not found: " + url);
-      if (data.isShortLinkLocked || data.isLockedByCoins || data.isPermanentlyLocked) throw new Error("Chapter is locked");
-      let images = (data.images || []).slice();
-      const fileNumber = (u) => {
-        const m = String(u).split("/").pop().match(/\d+/);
-        return m ? Number(m[0]) : Number.MAX_SAFE_INTEGER;
-      };
-      if (c.sortPagesByFilename) images.sort((a, b) => fileNumber(a.url) - fileNumber(b.url));
-      else images.sort((a, b) => (a.order === undefined || a.order === null ? Infinity : a.order) - (b.order === undefined || b.order === null ? Infinity : b.order));
-      return images.map((img) => ({ url: String(img.url).split(" ").join("%20"), headers: { Referer: base + "/" } }));
+      if (!id || !/^\d+$/.test(id)) throw new Error("Refresh the chapter list");
+      const data = await getJson(api + "/chapters/" + id);
+      // Page links are signed for up to 30 minutes.
+      return (data.content || []).map((p) => ({ url: absolute(p), headers: { Referer: base + "/" } }));
     },
   };
 }
 
-source = Iken({
+source = Renascans({
   baseUrl: META.baseUrl,
 });
