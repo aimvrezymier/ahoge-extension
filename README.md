@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/QuackyPROG/ahoge-extension/repo/index.json
 
 ## Sources
 
-130+ English sources, including MangaDex, WEBTOON, Asura Scans, Flame Comics, Weeb Central, MangaKatana and Mangapill. Adult sources are marked 18+.
+125+ English sources, including MangaDex, WEBTOON, Asura Scans, Flame Comics, Weeb Central, MangaKatana and Mangapill. Adult sources are marked 18+.
 
 Every source is checked against its live site daily.
 

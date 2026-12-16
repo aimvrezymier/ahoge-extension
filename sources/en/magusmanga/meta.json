@@ -2,9 +2,8 @@
   "id": "en.magusmanga",
   "name": "Magus Manga",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://magustoon.org",
-  "template": "iken",
   "upstream": "src/en/magusmanga"
 }

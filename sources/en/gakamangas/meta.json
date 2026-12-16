@@ -2,7 +2,7 @@
   "id": "en.gakamangas",
   "name": "GakaMangas",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://gakamangas.com",
   "template": "madara",

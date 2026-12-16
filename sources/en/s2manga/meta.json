@@ -2,7 +2,7 @@
   "id": "en.s2manga",
   "name": "S2Manga",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://s2read.com",
   "template": "madara",

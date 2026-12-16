@@ -37,7 +37,8 @@ function Keyoapp(config) {
   }
 
   const isNovel = (el) =>
-    el.select('[data-type="novel"], [data-type="Novel"]').length > 0 ||
+    // V2 Latest cards only mark novels with aria-label="Novel".
+    el.select('[data-type="novel"], [data-type="Novel"], [aria-label="Novel"], [aria-label="novel"]').length > 0 ||
     el.select("span").some((s) => /^novel$/i.test(s.ownText()));
 
   // style="background-image: url('…')"

@@ -1,5 +1,5 @@
 source = Madara({
   baseUrl: META.baseUrl,
   filterNonMangaItems: false,
-  chapterMode: "adminAjax",
+  chapterMode: "mangaAjax",
 });

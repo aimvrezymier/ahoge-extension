@@ -2,7 +2,7 @@
   "id": "en.mangareadorg",
   "name": "MangaRead",
   "lang": "en",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "nsfw": false,
   "baseUrl": "https://www.mangaread.org",
   "template": "madara",

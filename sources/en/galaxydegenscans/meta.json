@@ -2,7 +2,7 @@
   "id": "en.galaxydegenscans",
   "name": "GalaxyDegenScans",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://gdscans.com",
   "template": "madara",

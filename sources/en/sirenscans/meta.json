@@ -2,9 +2,9 @@
   "id": "en.sirenscans",
   "name": "Siren Scans",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
-  "baseUrl": "https://sirenscans.com",
+  "baseUrl": "https://sirenscans.net",
   "template": "keyoapp",
   "upstream": "src/en/sirenscans"
 }

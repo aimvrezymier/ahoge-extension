@@ -2,7 +2,7 @@
   "id": "en.hentaixcomic",
   "name": "HentaiXComic",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://hentaixcomic.com",
   "template": "madara",

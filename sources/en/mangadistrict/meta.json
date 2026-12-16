@@ -2,7 +2,7 @@
   "id": "en.mangadistrict",
   "name": "Manga District",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://mangadistrict.com",
   "template": "madara",

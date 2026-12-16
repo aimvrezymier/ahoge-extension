@@ -2,7 +2,7 @@
   "id": "en.rubycomics",
   "name": "Ruby Comics",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://rubycomics.net",
   "template": "madara",

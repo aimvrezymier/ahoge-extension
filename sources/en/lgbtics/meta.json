@@ -2,7 +2,7 @@
   "id": "en.lgbtics",
   "name": "Lgbtics",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://lgbtics.com",
   "template": "madara",

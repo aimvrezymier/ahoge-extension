@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+import { createCipheriv, createHash, randomBytes } from "node:crypto";
 import { loadSource } from "../runtime/host.mjs";
 import { validateFilters, defaultFilterValues } from "../runtime/filters.mjs";
 
@@ -122,9 +124,53 @@ test("pages custom selector matching img directly", async () => {
   assert.equal((await src.pages("/c/1/")).length, 2);
 });
 
-test("protected chapters raise a clear error", async () => {
-  const src = makeSource({ baseUrl: BASE }, { [`${BASE}/c/1/`]: `<script id="chapter-protector-data">x</script>` });
-  await assert.rejects(src.pages("/c/1/"), /protected/i);
+// CryptoJS.AES.encrypt(JSON.stringify(JSON.stringify(urls)), nonce) as WP Manga's chapter-protector prints it.
+function protectorScript(urls, nonce, salt = randomBytes(8)) {
+  let material = Buffer.alloc(0);
+  let prev = Buffer.alloc(0);
+  while (material.length < 48) {
+    prev = createHash("md5").update(Buffer.concat([prev, Buffer.from(nonce, "utf8"), salt])).digest();
+    material = Buffer.concat([material, prev]);
+  }
+  const key = material.subarray(0, 32);
+  const iv = material.subarray(32, 48);
+  const cipher = createCipheriv("aes-256-cbc", key, iv);
+  const ct = Buffer.concat([cipher.update(JSON.stringify(JSON.stringify(urls)), "utf8"), cipher.final()]).toString("base64");
+  const blob = JSON.stringify({ ct, iv: iv.toString("hex"), s: salt.toString("hex") }).replace(/\//g, "\\/");
+  return `var chapter_data='${blob}';var wpmangaprotectornonce='${nonce}';`;
+}
+
+test("chapter-protector pages are decrypted (inline script)", async () => {
+  const urls = [`${BASE}/wp-content/p1.jpg`, `${BASE}/wp-content/ü 2.jpg`, `${BASE}/wp-content/p3.webp`];
+  const page = `<div class="reading-content"><script id="chapter-protector-data">${protectorScript(urls, "n0nce-ünï")}</script></div>`;
+  const src = makeSource({ baseUrl: BASE }, { [`${BASE}/c/1/`]: page });
+  const pages = await src.pages("/c/1/");
+  assert.deepEqual(pages.map((p) => p.url), urls);
+  assert.equal(pages[0].headers.Referer, `${BASE}/`);
+});
+
+test("chapter-protector pages are decrypted (base64 data: src)", async () => {
+  const urls = Array.from({ length: 60 }, (_, i) => `${BASE}/wp-content/uploads/WP-manga/data/abc/${String(i).padStart(3, "0")}.jpg`);
+  const b64 = Buffer.from(protectorScript(urls, "k3y"), "utf8").toString("base64");
+  const page = `<script id="chapter-protector-data" src="data:text/javascript;base64,${b64}"></script>`;
+  const src = makeSource({ baseUrl: BASE }, { [`${BASE}/c/2/`]: page });
+  assert.deepEqual((await src.pages("/c/2/")).map((p) => p.url), urls);
+});
+
+test("chapter-protector with a wrong nonce fails clearly", async () => {
+  const script = protectorScript([`${BASE}/a.jpg`], "right").replace("'right'", "'wrong'");
+  const src = makeSource({ baseUrl: BASE }, { [`${BASE}/c/3/`]: `<script id="chapter-protector-data">${script}</script>` });
+  await assert.rejects(src.pages("/c/3/"), /chapter-protector/);
+});
+
+test("chapter-protector md5 matches node for edge lengths", async () => {
+  const ctx = { atob, btoa };
+  runInNewContext([read("./_common.js"), read("./madara.js"), "this.md5 = madaraProtector.md5;"].join("\n"), ctx);
+  for (const len of [0, 1, 55, 56, 63, 64, 65, 119, 120, 1000]) {
+    const bytes = randomBytes(len);
+    const got = ctx.md5(Array.from(bytes));
+    assert.equal(Buffer.from(got).toString("hex"), createHash("md5").update(bytes).digest("hex"), `len ${len}`);
+  }
 });
 
 const AJAX = `${BASE}/wp-admin/admin-ajax.php`;
@@ -330,4 +376,85 @@ test("pages upgrade http image links to https on an https site", async () => {
   const reader = `<div class="reading-content"><div class="page-break"><img src="http://cdn.madara.test/p1.jpg"></div></div>`;
   const src = makeSource({ baseUrl: BASE }, { [`${BASE}/manga/alpha/chapter-1/`]: reader });
   assert.deepEqual((await src.pages("/manga/alpha/chapter-1/")).map((p) => p.url), ["https://cdn.madara.test/p1.jpg"]);
+});
+
+test("mangaAjaxPaginated pages ajax/chapters/ with ?t= until a 404", async () => {
+  const calls = [];
+  const page2 = `<ul><li class="wp-manga-chapter"><a href="${BASE}/manga/alpha/chapter-0/">Chapter 0</a></li></ul>`;
+  const src = makeSource(
+    { baseUrl: BASE, chapterMode: "mangaAjaxPaginated" },
+    { [`${BASE}/manga/alpha/ajax/chapters/?t=1`]: CHAPTERS, [`${BASE}/manga/alpha/ajax/chapters/?t=2`]: page2 },
+    calls,
+  );
+  const chapters = await src.chapters("/manga/alpha/");
+  assert.deepEqual(chapters.map((ch) => ch.url), ["/manga/alpha/chapter-2/", "/manga/alpha/chapter-1/", "/manga/alpha/chapter-0/"]);
+  assert.deepEqual(calls.map((x) => `${x.method} ${x.url}`), [
+    `POST ${BASE}/manga/alpha/ajax/chapters/?t=1`,
+    `POST ${BASE}/manga/alpha/ajax/chapters/?t=2`,
+    `POST ${BASE}/manga/alpha/ajax/chapters/?t=3`,
+  ]);
+});
+
+test("mangaAjaxPaginated stops when a page repeats the previous one", async () => {
+  const src = makeSource(
+    { baseUrl: BASE, chapterMode: "mangaAjaxPaginated" },
+    { [`${BASE}/manga/alpha/ajax/chapters/?t=1`]: CHAPTERS, [`${BASE}/manga/alpha/ajax/chapters/?t=2`]: CHAPTERS },
+  );
+  assert.equal((await src.chapters("/manga/alpha/")).length, 2);
+});
+
+test("headers config is sent with page and ajax requests", async () => {
+  const seen = [];
+  const script = ["var source = null;", read("./_common.js"), read("./madara.js"),
+    `source = Madara(${JSON.stringify({ baseUrl: BASE, headers: { Cookie: "mtp_view=classic" } })});`].join("\n");
+  const fetchImpl = async (url, init) => {
+    const h = new Headers(init.headers);
+    seen.push(`${init.method} ${h.get("cookie")} ${h.get("referer")}`);
+    return new Response(url.endsWith("/ajax/chapters/") ? CHAPTERS : DETAILS, { status: 200 });
+  };
+  const src = loadSource(script, { fetchImpl });
+  await src.details("/manga/alpha/");
+  await src.chapters("/manga/alpha/");
+  assert.deepEqual(seen, [`GET mtp_view=classic ${BASE}/`, `POST mtp_view=classic ${BASE}/`]);
+});
+
+test("popular falls back to the /manga/ archive when admin-ajax fails", async () => {
+  const calls = [];
+  const routes = { [`${BASE}/manga/?m_orderby=views`]: ARCHIVE + `<a class="next page-numbers" href="${BASE}/manga/page/2/">2</a>` };
+  const src = makeSource({ baseUrl: BASE }, routes, calls);
+  const result = await src.popular(1);
+  assert.deepEqual(result.manga.map((m) => m.url), ["/manga/alpha/", "/manga/beta/"]);
+  assert.equal(result.hasNextPage, true);
+  assert.deepEqual(calls.map((x) => x.url), [`${BASE}/wp-admin/admin-ajax.php`, `${BASE}/manga/?m_orderby=views`]);
+});
+
+test("latest falls back to the archive when admin-ajax returns an empty page", async () => {
+  const src = makeSource(
+    { baseUrl: BASE, fallbackArchivePath: "series" },
+    { [`${BASE}/wp-admin/admin-ajax.php`]: "", [`${BASE}/series/page/2/?m_orderby=latest`]: ARCHIVE },
+  );
+  assert.equal((await src.latest(2)).manga.length, 2);
+});
+
+test("plain search falls back to the search page when admin-ajax fails", async () => {
+  const src = makeSource({ baseUrl: BASE }, { [`${BASE}/?s=alpha&post_type=wp-manga`]: ARCHIVE });
+  assert.equal((await src.search("alpha", 1, null)).manga.length, 2);
+});
+
+test("a failed fallback rethrows the admin-ajax error", async () => {
+  const src = makeSource({ baseUrl: BASE }, {});
+  await assert.rejects(src.popular(1), /404/);
+});
+
+test("chapterNameSelector names chapters whose link also holds thumbnails and counts", async () => {
+  const page = `<ul><li class="mc-chapter"><a href="${BASE}/manga/alpha/c-3/"><span class="pages">10 pages</span>
+    <span class="mc-chapter__name">Chapter 3</span><time>May 17, 2023</time></a></li></ul>`;
+  const src = makeSource(
+    { baseUrl: BASE, chapterMode: "mangaPage", chapterSelector: "li.mc-chapter", chapterNameSelector: ".mc-chapter__name", chapterDateSelector: "time" },
+    { [`${BASE}/manga/alpha/`]: page },
+  );
+  const [ch] = await src.chapters("/manga/alpha/");
+  assert.equal(ch.name, "Chapter 3");
+  assert.equal(ch.number, 3);
+  assert.equal(ch.date, Date.UTC(2023, 4, 17));
 });

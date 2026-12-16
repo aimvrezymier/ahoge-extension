@@ -2,9 +2,8 @@
   "id": "en.yaoihub",
   "name": "Yaoihub",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
-  "baseUrl": "https://yaoihub.org",
-  "template": "madara",
+  "baseUrl": "https://yaoihub.io",
   "upstream": "src/en/yaoihub"
 }

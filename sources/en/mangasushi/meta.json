@@ -2,7 +2,7 @@
   "id": "en.mangasushi",
   "name": "Mangasushi",
   "lang": "en",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "nsfw": false,
   "baseUrl": "https://mangasushi.org",
   "template": "madara",

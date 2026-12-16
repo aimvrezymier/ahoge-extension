@@ -2,7 +2,7 @@
   "id": "en.kewnscans",
   "name": "Kewn Scans",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://kewnscans.org",
   "template": "keyoapp",

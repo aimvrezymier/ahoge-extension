@@ -2,9 +2,9 @@
   "id": "en.suryascans",
   "name": "Genz Toons",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
-  "baseUrl": "https://genztoons.org",
+  "baseUrl": "https://genztoons.net",
   "template": "keyoapp",
   "upstream": "src/en/suryascans"
 }

@@ -1,4 +1,4 @@
 source = Keyoapp({
   baseUrl: META.baseUrl,
-  popularFromSearch: true,
+  layout: "v2",
 });

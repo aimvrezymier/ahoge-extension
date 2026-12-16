@@ -12,6 +12,7 @@ const TEMPLATE_PATHS = {
   iken: "lib-multisrc/iken",
   keyoapp: "lib-multisrc/keyoapp",
   mangahub: "lib-multisrc/mangahub",
+  renascans: "lib-multisrc/renascans",
 };
 
 export function watchedPaths(metas) {

@@ -2,7 +2,7 @@
   "id": "en.petrotechsociety",
   "name": "Petrotechsociety",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://www.petrotechsociety.org",
   "template": "madara",

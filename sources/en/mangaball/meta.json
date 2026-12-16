@@ -2,7 +2,7 @@
   "id": "en.mangaball",
   "name": "MangaBall",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://mangaball.com",
   "upstream": "src/all/mangaball"

@@ -56,10 +56,8 @@
   "src/en/mangamaniacs": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/mangaowlio": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/mangaparktv": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/mangatrend": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/manhuahot": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/manhwahubto": "4079f5aba68fd93b6ea40bef21b9c91d1836b589",
-  "src/en/manhwanex": "c470ea218780c6a0809f7eea953a3aff10a07f7a",
   "src/en/manhwareads": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/octopusmanga": "8da81a6aadaadc4e7b21fb7f2ffd94ef92b60046",
   "src/en/orchisasia": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
@@ -128,7 +126,7 @@
   "src/en/toonizy": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/vortexscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/writerscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/wuxiaworld": "8524efdaa3e1b8ce2ef6251c295ecaedbaa81b7d",
   "src/en/yaoihub": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
-  "src/en/yaoiscanme": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49"
+  "src/en/yaoiscanme": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
+  "lib-multisrc/renascans": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb"
 }

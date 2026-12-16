@@ -2,7 +2,7 @@
   "id": "en.sleepytranslations",
   "name": "Sleepy Translations",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://sleepytranslations.com",
   "template": "madara",

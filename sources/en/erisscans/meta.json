@@ -2,7 +2,7 @@
   "id": "en.erisscans",
   "name": "Eris Scans",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": true,
   "baseUrl": "https://erisscans.com",
   "template": "keyoapp",
