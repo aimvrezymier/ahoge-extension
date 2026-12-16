@@ -1,0 +1,9 @@
+{
+  "id": "en.aquamanga",
+  "name": "Aqua Manga",
+  "lang": "en",
+  "version": "1.0.0",
+  "nsfw": false,
+  "baseUrl": "https://aquamanga.io",
+  "template": "madara"
+}
