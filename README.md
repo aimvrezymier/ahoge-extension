@@ -27,7 +27,3 @@ Every source is checked against its live site daily.
 ## Issues
 
 Broken source or a site you want added? [Open an issue](../../issues).
-
-## Contributing
-
-See [docs/DEVELOPING.md](docs/DEVELOPING.md).
