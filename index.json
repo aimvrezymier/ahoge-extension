@@ -182,16 +182,16 @@
       "id": "en.atsumaru",
       "name": "Atsumaru",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://atsu.moe",
       "icon": "icons/en.atsumaru.png",
       "script": "dist/en.atsumaru.js",
-      "sha256": "5d97f36a343daafb9de4b9b56d6156b85befebbbe11cb461b6810dfc045b4aea",
+      "sha256": "edcdd72355fedb72e320c79a870ae83950064de91bd0ed0c5df843e0abfd062b",
       "health": {
-        "status": "broken",
-        "checkedAt": "2026-12-16T02:08:30.691Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1206,16 +1206,16 @@
       "id": "en.mangatown",
       "name": "MangaTown",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://www.mangatown.com",
       "icon": "icons/en.mangatown.png",
       "script": "dist/en.mangatown.js",
-      "sha256": "e7cd9c32312e41beb835e761866474db45f1e1e9788123c73cd5b572ab2a2538",
+      "sha256": "a40987f7c165630181abed08ea2dc866378dafe5355d4dd691e973241265e14c",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:10:47.697Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1974,16 +1974,16 @@
       "id": "en.webtoons",
       "name": "WEBTOON",
       "lang": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://www.webtoons.com",
       "icon": "icons/en.webtoons.png",
       "script": "dist/en.webtoons.js",
-      "sha256": "e3f743c25bacf3e89f0c48201a68cfec7ee4d3105d54552ab98c4a73899c271e",
+      "sha256": "a16de03621e4b684a1b5c88da367b41d45297ab637495af167f9a82b7016cf28",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-16T02:12:41.035Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
