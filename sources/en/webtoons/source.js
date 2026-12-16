@@ -16,9 +16,9 @@ async function getDocument(url) {
 
 function listing(doc) {
   return doc
-    .select(".webtoon_list li a")
+    .select(".webtoon_list li a, .challenge_lst li a")
     .map((a) => {
-      const titleEl = a.selectFirst(".title");
+      const titleEl = a.selectFirst(".title, .subj");
       const href = a.absUrl("href");
       if (!titleEl || !href) return null;
       return { url: pathOf(href) + href.replace(/^[^?]*/, ""), title: titleEl.text(), cover: imageUrl(a.selectFirst("img")) };
@@ -29,7 +29,43 @@ function listing(doc) {
 const RANKINGS = ["trending", "popular", "originals", "canvas"];
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
-function filters() {
+// Browse (keiyoushi 4514dc542): Originals by day, Originals genres and Canvas genres, used only when
+// the search text is empty. Genre lists differ per language, so they are read from the site.
+const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const SORTS = [
+  { value: "MANA", label: "Popularity" },
+  { value: "LIKEIT", label: "Likes" },
+  { value: "UPDATE", label: "Date updated" },
+];
+let genreOptions = null;
+
+async function loadGenres() {
+  const out = [];
+  const originals = await getDocument(BASE + "/" + LANG + "/genres");
+  originals.select("a[data-genre][href*=/genres/]").forEach((a) => {
+    const slug = pathOf(a.absUrl("href")).split("?")[0].split("/").filter(Boolean).pop();
+    if (slug) out.push({ value: "genres/" + slug, label: "Originals: " + a.text() });
+  });
+  const canvas = await getDocument(BASE + "/" + LANG + "/canvas/list?genreTab=ALL");
+  canvas.select("a[href*=genreTab]:not(.pg_page):not(.pg_next):not(.pg_prev)").forEach((a) => {
+    const genre = param(a.attr("href"), "genreTab");
+    if (genre) out.push({ value: "canvas/list?genreTab=" + genre, label: "Canvas: " + a.text() });
+  });
+  return out.filter((o, i) => out.findIndex((x) => x.value === o.value) === i);
+}
+
+async function filters() {
+  if (!genreOptions) {
+    try {
+      genreOptions = await loadGenres();
+    } catch (e) {
+      genreOptions = null;
+    }
+  }
+  const browse = [{ value: "", label: "None" }]
+    .concat(WEEK.map((d) => ({ value: "originals/" + d.toLowerCase(), label: "Originals: " + d })))
+    .concat([{ value: "originals/complete", label: "Originals: Completed" }])
+    .concat(genreOptions || []);
   return [
     {
       type: "select",
@@ -41,7 +77,21 @@ function filters() {
         { value: "canvas", label: "Canvas" },
       ],
     },
+    { type: "separator" },
+    { type: "header", name: "Browse and Sort are ignored when searching by text" },
+    { type: "select", key: "browse", name: "Browse", options: browse },
+    { type: "select", key: "sort", name: "Sort", options: SORTS },
   ];
+}
+
+// Only Canvas lists are paginated; Originals genre and day pages hold every title at once.
+async function browse(path, sortOrder, page) {
+  const pairs = [];
+  if (sortOrder) pairs.push(["sortOrder", sortOrder]);
+  if (page > 1) pairs.push(["page", page]);
+  const sep = path.indexOf("?") === -1 ? "?" : "&";
+  const doc = await getDocument(BASE + "/" + LANG + "/" + path + (pairs.length ? sep + query(pairs) : ""));
+  return { manga: listing(doc), hasNextPage: Boolean(doc.selectFirst(".paginate a[aria-current=true] + a")) };
 }
 
 // Manga urls keep the query string: "/en/<genre>/<slug>/list?title_no=123".
@@ -76,6 +126,7 @@ source = {
   filters,
 
   async search(q, page, f) {
+    if (!String(q || "").trim() && f && f.browse) return browse(f.browse, f.sort, page);
     const type = (f && f.type) || "";
     const pairs = [["keyword", q]];
     if (type && page > 1) pairs.push(["page", page]);

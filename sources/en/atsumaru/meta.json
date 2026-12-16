@@ -2,7 +2,7 @@
   "id": "en.atsumaru",
   "name": "Atsumaru",
   "lang": "en",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "nsfw": false,
   "baseUrl": "https://atsu.moe",
   "upstream": "src/en/atsumaru"

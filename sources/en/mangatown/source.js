@@ -35,10 +35,76 @@ function townDate(text) {
 
 const viewerImage = (doc) => imageUrl(doc.selectFirst("div#viewer img"));
 
+// Advanced search (keiyoushi 8066dfe52): the site's /search form takes every filter as a parameter.
+const opts = (pairs) => pairs.map((p) => ({ value: p[1], label: p[0] }));
+const METHODS = opts([["Contains", "cw"], ["Begins with", "bw"], ["Ends with", "ew"]]);
+const DEMOGRAPHICS = opts([
+  ["Show all", ""],
+  ["Shounen", "SHOUNEN"],
+  ["Seinen", "SEINEN"],
+  ["Shoujo", "SHOUJO"],
+  ["Yaoi", "YAOI"],
+  ["Shoujo Ai", "SHOUJO AI"],
+  ["Josei", "JOSEI"],
+  ["Shounen Ai", "SHOUNEN AI"],
+  ["Yuri", "YURI"],
+]);
+const GENRES = [
+  "4 Koma", "Action", "Adventure", "Comedy", "Cooking", "Doujinshi", "Drama", "Ecchi", "Fantasy",
+  "Gender Bender", "Harem", "Historical", "Horror", "Martial Arts", "Mature", "Mecha", "Music",
+  "Mystery", "One Shot", "Psychological", "Reverse Harem", "Romance", "School Life", "Sci Fi",
+  "Shotacon", "Slice Of Life", "Smut", "Sports", "Supernatural", "Suspense", "Tragedy", "Vampire",
+  "Webtoons", "Youkai",
+];
+const STATUSES = opts([["Show all", ""], ["Completed", "1"], ["Ongoing", "0"]]);
+const RELEASED_METHODS = opts([["On", "eq"], ["Before", "lt"], ["After", "gt"]]);
+const RATINGS = opts([["Any star", ""], ["1 star", "1"], ["2 stars", "2"], ["3 stars", "3"], ["4 stars", "4"], ["5 stars", "5"]]);
+const RATING_METHODS = opts([["Is", "eq"], ["Less than", "lt"], ["More than", "gt"]]);
+
+function filters() {
+  return [
+    { type: "select", key: "nameMethod", name: "Title method", options: METHODS },
+    { type: "text", key: "author", name: "Author" },
+    { type: "select", key: "authorMethod", name: "Author method", options: METHODS },
+    { type: "text", key: "artist", name: "Artist" },
+    { type: "select", key: "artistMethod", name: "Artist method", options: METHODS },
+    { type: "select", key: "demographic", name: "Demographic", options: DEMOGRAPHICS },
+    { type: "group", key: "genres", name: "Genres", filters: GENRES.map((g) => ({ type: "tristate", key: g, name: g })) },
+    { type: "select", key: "status", name: "Status", options: STATUSES },
+    { type: "text", key: "released", name: "Year of release (e.g. 2020)" },
+    { type: "select", key: "releasedMethod", name: "Year of release method", options: RELEASED_METHODS },
+    { type: "select", key: "rating", name: "Rating", options: RATINGS },
+    { type: "select", key: "ratingMethod", name: "Rating method", options: RATING_METHODS },
+  ];
+}
+
+function searchPairs(q, page, f) {
+  const o = f || {};
+  const pairs = [["page", page]];
+  const text = String(q || "");
+  if (text) pairs.push(["name", text], ["name_method", o.nameMethod || "cw"]);
+  const author = String(o.author || "").trim();
+  if (author) pairs.push(["author", author], ["author_method", o.authorMethod || "cw"]);
+  const artist = String(o.artist || "").trim();
+  if (artist) pairs.push(["artist", artist], ["artist_method", o.artistMethod || "cw"]);
+  if (o.demographic) pairs.push(["demographic", o.demographic]);
+  const genres = o.genres || {};
+  GENRES.forEach((g) => {
+    if (genres[g] === 1) pairs.push(["genres[" + g + "]", "1"]);
+    if (genres[g] === 2) pairs.push(["genres[" + g + "]", "2"]);
+  });
+  if (o.status) pairs.push(["is_completed", o.status]);
+  const released = String(o.released || "").trim();
+  if (released) pairs.push(["released", released], ["released_method", o.releasedMethod || "eq"]);
+  if (o.rating) pairs.push(["rating", o.rating], ["rating_method", o.ratingMethod || "eq"]);
+  return pairs;
+}
+
 source = {
   popular: async (page) => listing(await getDocument(BASE + "/directory/0-0-0-0-0-0/" + page + ".htm")),
   latest: async (page) => listing(await getDocument(BASE + "/latest/" + page + ".htm")),
-  search: async (q, page) => listing(await getDocument(BASE + "/search?" + query([["page", page], ["name", q]]))),
+  search: async (q, page, f) => listing(await getDocument(BASE + "/search?" + query(searchPairs(q, page, f)))),
+  filters,
 
   async details(url) {
     const doc = await getDocument(BASE + url);
