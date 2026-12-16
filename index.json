@@ -67,6 +67,22 @@
       }
     },
     {
+      "id": "en.aquamanga",
+      "name": "Aqua Manga",
+      "lang": "en",
+      "version": "1.0.0",
+      "runtime": 1,
+      "nsfw": false,
+      "baseUrl": "https://aquamanga.io",
+      "icon": "icons/en.aquamanga.png",
+      "script": "dist/en.aquamanga.js",
+      "sha256": "2c52b3228bd6d17eb98c88ed7224aed7791b61e47a1a6024436e4aa153382e71",
+      "health": {
+        "status": "unknown",
+        "checkedAt": null
+      }
+    },
+    {
       "id": "en.arenascans",
       "name": "Arena Scans",
       "lang": "en",
