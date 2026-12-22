@@ -1,7 +1,7 @@
 {
   "src/all/mangadex": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
   "src/en/manhuaplus": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "lib-multisrc/madara": "9ec85e4360b445ef2c80ebf4904903ab274c9984",
+  "lib-multisrc/madara": "d6fea5f503e2f53d9777a048863562e166e5a3b1",
   "src/en/asurascans": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
   "src/en/atsumaru": "755aba3059995425eeab7353ea83990c944e5032",
   "src/en/flamecomics": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
@@ -87,8 +87,8 @@
   "src/en/frierenonline": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/galaxydegenscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/hentaideck": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/hijalascans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "lib-multisrc/iken": "c0260c7b47198998d3dd22da9b8c36270e5b0846",
+  "src/en/hijalascans": "577722c134a7f7565a6f6cd1cf8aaafa849978ea",
+  "lib-multisrc/iken": "3b0a5e269ddf1284eaf99422f3100951f0aeb9fa",
   "src/en/hivescans": "e7fb3fa201922b0d30394a409bd698492ba80926",
   "src/en/kenscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/kewnscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
@@ -124,9 +124,9 @@
   "src/en/timelesstoons": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/toongodcc": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/toonizy": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/vortexscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
+  "src/en/vortexscans": "3b0a5e269ddf1284eaf99422f3100951f0aeb9fa",
   "src/en/writerscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/yaoihub": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
+  "src/en/yaoihub": "8d39d0ce0b310a44376d41c8d9ea0cbe668f3223",
   "src/en/yaoiscanme": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "lib-multisrc/renascans": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb"
 }
