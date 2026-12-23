@@ -1,7 +1,7 @@
 {
   "src/all/mangadex": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
   "src/en/manhuaplus": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "lib-multisrc/madara": "d6fea5f503e2f53d9777a048863562e166e5a3b1",
+  "lib-multisrc/madara": "e251d16956bc8dd6bedddec7ed1e9dace6411509",
   "src/en/asurascans": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
   "src/en/atsumaru": "755aba3059995425eeab7353ea83990c944e5032",
   "src/en/flamecomics": "fe4ae58a1b0ae5b145a82a02b09dc28b138b6adb",
@@ -88,7 +88,7 @@
   "src/en/galaxydegenscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/hentaideck": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/hijalascans": "577722c134a7f7565a6f6cd1cf8aaafa849978ea",
-  "lib-multisrc/iken": "3b0a5e269ddf1284eaf99422f3100951f0aeb9fa",
+  "lib-multisrc/iken": "e5f3d0ad712a0a3e4f99690c48a151b92e25f851",
   "src/en/hivescans": "e7fb3fa201922b0d30394a409bd698492ba80926",
   "src/en/kenscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/kewnscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
