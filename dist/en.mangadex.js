@@ -1,5 +1,5 @@
 var source = null;
-const META = {"id":"en.mangadex","name":"MangaDex","lang":"en","version":"1.1.0","nsfw":false,"baseUrl":"https://mangadex.org","upstream":"src/all/mangadex"};
+const META = {"id":"en.mangadex","name":"MangaDex","lang":"en","version":"1.1.1","nsfw":false,"baseUrl":"https://mangadex.org","upstream":"src/all/mangadex"};
 // Helpers available to every source. Plain functions: no URL/fetch exist in the host.
 
 function pathOf(url) {
@@ -107,7 +107,7 @@ function ensureOk(response) {
 const API = "https://api.mangadex.org";
 const LIMIT = 20;
 // MangaDex redirects browser User-Agents to a bot challenge; the API wants a non-browser one.
-const HEADERS = { "User-Agent": "Ahoge/2.0 (+https://github.com/QuackyPROG/ahoge-extension)" };
+const HEADERS = { "User-Agent": "Ahoge/2.0 (+https://github.com/aimvrezymier/ahoge-extension)" };
 const RATINGS = [["contentRating[]", "safe"], ["contentRating[]", "suggestive"]];
 
 async function api(path, pairs) {

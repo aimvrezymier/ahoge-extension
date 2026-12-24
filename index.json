@@ -838,16 +838,16 @@
       "id": "en.mangadex",
       "name": "MangaDex",
       "lang": "en",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtime": 1,
       "nsfw": false,
       "baseUrl": "https://mangadex.org",
       "icon": "icons/en.mangadex.png",
       "script": "dist/en.mangadex.js",
-      "sha256": "3b3eca91aa4b5613c32c85d5c54f898fd469d7b81b12f8a80e03579305827a70",
+      "sha256": "dc500ff8bac262e6897823cde1cd6585bc26e5611537acd1a2ea66924a540dea",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-23T13:31:10.131Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
@@ -1462,16 +1462,16 @@
       "id": "en.nhentai",
       "name": "nhentai",
       "lang": "en",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtime": 1,
       "nsfw": true,
       "baseUrl": "https://nhentai.net",
       "icon": "icons/en.nhentai.png",
       "script": "dist/en.nhentai.js",
-      "sha256": "0a47f3c2e25f5c2178303a194d156d4acabc76e9730545604499ee1b26fc1b86",
+      "sha256": "9fa964ea770ccbf6f5a27ab54d6af9af0cc3122e1c0fbffd0dab637747462b88",
       "health": {
-        "status": "ok",
-        "checkedAt": "2026-12-23T13:32:33.545Z"
+        "status": "unknown",
+        "checkedAt": null
       }
     },
     {
