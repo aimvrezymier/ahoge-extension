@@ -2,7 +2,7 @@
 
 # Ahoge Extensions
 
-Manga, manhwa and manhua sources for [Ahoge](https://github.com/QuackyPROG/ahoge) on iOS.
+Manga, manhwa and manhua sources for [Ahoge](https://github.com/aimvrezymier/ahoge) on iOS.
 
 [![Publish](https://github.com/aimvrezymier/ahoge-extension/actions/workflows/publish.yml/badge.svg)](https://github.com/aimvrezymier/ahoge-extension/actions/workflows/publish.yml)
 [![Health](https://github.com/aimvrezymier/ahoge-extension/actions/workflows/health.yml/badge.svg)](https://github.com/aimvrezymier/ahoge-extension/actions/workflows/health.yml)
@@ -15,7 +15,7 @@ Manga, manhwa and manhua sources for [Ahoge](https://github.com/QuackyPROG/ahoge
 In Ahoge, open **Browse → Extensions → Repositories** and add:
 
 ```
-https://raw.githubusercontent.com/QuackyPROG/ahoge-extension/repo/index.json
+https://raw.githubusercontent.com/aimvrezymier/ahoge-extension/repo/index.json
 ```
 
 ## Sources

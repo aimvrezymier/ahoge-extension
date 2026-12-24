@@ -6,7 +6,7 @@ const API = META.baseUrl + "/api/v2";
 const IMAGE_SERVERS = ["https://i1.nhentai.net", "https://i2.nhentai.net", "https://i3.nhentai.net", "https://i4.nhentai.net"];
 const THUMB_SERVERS = ["https://t1.nhentai.net", "https://t2.nhentai.net", "https://t3.nhentai.net", "https://t4.nhentai.net"];
 // The API docs ask for a descriptive User-Agent.
-const HEADERS = { Accept: "application/json", "User-Agent": "Ahoge/1.0 (+https://github.com/QuackyPROG/ahoge-extension)" };
+const HEADERS = { Accept: "application/json", "User-Agent": "Ahoge/1.0 (+https://github.com/aimvrezymier/ahoge-extension)" };
 
 const LANGUAGES = [
   { value: "english", label: "English" },
