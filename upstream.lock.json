@@ -1,5 +1,5 @@
 {
-  "src/all/mangadex": "4d812abb4cc36375b9cedad93c733d7f61e748bc",
+  "src/all/mangadex": "b1849220fa3d8129a03e35f2b92020b61cf7e2f1",
   "src/en/manhuaplus": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "lib-multisrc/madara": "e7e896d01dde388a34c193f47ae5abe0a81a775e",
   "src/en/asurascans": "27bc68380dcd019dbd5843a8521aed81f615ad2a",
@@ -52,11 +52,11 @@
   "src/en/mangaeclipse": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/mangaforfreecom": "e7e896d01dde388a34c193f47ae5abe0a81a775e",
   "src/en/mangafree": "4906f99c4b5eadfd03f0b07c7bee06215290291b",
-  "src/en/mangahot": "27bc68380dcd019dbd5843a8521aed81f615ad2a",
+  "src/en/mangahot": "16bcd208a7dd94abe6d18542ce3263ad2eda1f1b",
   "src/en/mangamaniacs": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/mangaowlio": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/mangaparktv": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/manhuahot": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
+  "src/en/manhuahot": "d908e11f34247a6a3f26ffc638ad84ecfdc4cdd9",
   "src/en/manhwahubto": "feb5f2d65aac42f6010e588cd70093c224b5539e",
   "src/en/manhwareads": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/octopusmanga": "8da81a6aadaadc4e7b21fb7f2ffd94ef92b60046",
@@ -66,7 +66,7 @@
   "src/en/pornhwaz": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/rackus": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/rizzcomic": "faf146eab6fbb86f0bdaa2cbd3c1bdfe67afff0e",
-  "src/en/rokaricomics": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
+  "src/en/rokaricomics": "3331a854f3fd94d1c0f07d40d4db1830eec15786",
   "src/en/rubycomics": "27bc68380dcd019dbd5843a8521aed81f615ad2a",
   "src/en/s2manga": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/sleepytranslations": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
@@ -126,7 +126,7 @@
   "src/en/toonizy": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "src/en/vortexscans": "3b0a5e269ddf1284eaf99422f3100951f0aeb9fa",
   "src/en/writerscans": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
-  "src/en/yaoihub": "27bc68380dcd019dbd5843a8521aed81f615ad2a",
+  "src/en/yaoihub": "e74f456a02565dfeca03652774cd59a61d97b4cf",
   "src/en/yaoiscanme": "0a4572b5c34f355d9c78ceceb8770b84e5cdde49",
   "lib-multisrc/renascans": "9ac4106d210e5aab01c65797b01d9e966071feb3"
 }
